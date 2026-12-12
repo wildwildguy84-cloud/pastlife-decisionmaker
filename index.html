@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdf6ec">
 <title>나의 전생은? | 20가지 전생 스토리 테스트</title>
-<meta name="description" content="10번의 선택으로 만나는 나의 전생 인물! 소크라테스부터 조선의 암행어사, 말하는 곰의 단골 손님까지 20가지 전생을 탐험해 보세요.">
+<meta name="description" content="10번의 선택으로 만나는 나의 전생 — 광장의 무명 철학자부터 말하는 곰의 단골 손님까지, 손그림 타로카드 20종과 전생 도감을 모아 보세요.">
 <link rel="canonical" href="https://pastlife.decisionmaker.kr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="나의 전생은?">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="나의 전생은? | 20가지 전생 스토리 테스트">
-<meta property="og:description" content="10번의 선택으로 만나는 나의 전생 인물과 이번 생의 강점·조심할 점! 히든 전생 4종까지 찾아보세요.">
+<meta property="og:description" content="10번의 선택으로 만나는 나의 전생 — 광장의 무명 철학자부터 말하는 곰의 단골 손님까지, 손그림 타로카드 20종과 전생 도감을 모아 보세요.">
 <meta property="og:url" content="https://pastlife.decisionmaker.kr/">
 <meta property="og:image" content="https://pastlife.decisionmaker.kr/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="나의 전생은? — 10번의 선택 · 20가지 전생 · 히든 전생 4종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나의 전생은? | 20가지 전생 스토리 테스트">
-<meta name="twitter:description" content="10번의 선택으로 만나는 나의 전생 인물과 이번 생의 강점·조심할 점! 히든 전생 4종까지 찾아보세요.">
+<meta name="twitter:description" content="10번의 선택으로 만나는 나의 전생 — 광장의 무명 철학자부터 말하는 곰의 단골 손님까지, 손그림 타로카드 20종과 전생 도감을 모아 보세요.">
 <meta name="twitter:image" content="https://pastlife.decisionmaker.kr/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdf6ec'/%3E%3Cpath d='M16 10.5c-2.4-1.7-5.6-1.9-8.6-1v13.3c3-.9 6.2-.7 8.6 1 2.4-1.7 5.6-1.9 8.6-1V9.5c-3-.9-6.2-.7-8.6 1Zm0 0v13.3' fill='none' stroke='%23c98a3d' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
@@ -27,7 +27,7 @@
 :root{
   --bg:#fdf6ec; --paper:#fffdf8; --ink:#4a3b2a; --ink-soft:#8a7455;
   --accent:#c98a3d; --soft:#f3e5cf; --line:#d4b595; --deep:#c49a6c;
-  --muted:#b89778; --hidden:#7a5aa0;
+  --muted:#b89778; --hidden:#7a5aa0; --gold:#c8a05a;
   --font:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -35,17 +35,15 @@ html{-webkit-text-size-adjust:100%}
 body{
   font-family:var(--font);color:var(--ink);min-height:100vh;
   word-break:keep-all;overflow-wrap:break-word;
-  background:
-    radial-gradient(circle at 50% 0%, #fffaf2 0%, #f8eddb 55%, #f1e0c8 100%) fixed;
+  background:radial-gradient(circle at 50% 0%, #fffaf2 0%, #f8eddb 55%, #f1e0c8 100%) fixed;
   display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
   padding:18px 16px 40px;
 }
-/* 메인 복귀 바: body 를 세로 flex 로 두어 바가 카드 위 줄을 차지한다 */
 .home-bar{flex:0 0 auto;width:100%;max-width:520px;margin:0 0 14px}
 #wrap{width:100%;max-width:520px}
 #app{width:100%}
 
-/* ── 동화책 카드 (Gemini CSS 1/1 + 2/2) ─────────────────────────── */
+/* ── 카드 ─────────────────────────────────────────────────────── */
 .card{
   background:var(--paper);
   border:3px solid #d4b595;
@@ -55,39 +53,58 @@ body{
   background-size:16px 16px;
   padding:26px 22px;
   margin-top:12px;
+  position:relative;
+  overflow:hidden;
 }
-/* 버튼·선택지 공통 베이스 (제미나이 CSS 2/2 · 코짱 검증 반영) */
+.card.in{animation:cardIn .5s cubic-bezier(.2,.7,.2,1) both}
+.card.out{animation:cardOut .48s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes cardOut{to{opacity:0;transform:translateY(-10px) scale(.99)}}
+@media (prefers-reduced-motion:reduce){
+  .card.in,.card.out{animation-duration:.01ms}
+}
+
 .btn,.choice{
   border:1.5px solid #d4b595;border-radius:12px;padding:13px 14px;font-weight:bold;
   display:block;width:100%;cursor:pointer;font-family:var(--font);
   font-size:15px;color:#5b4630;background:#e8d0b3;
-  transition:transform .12s, box-shadow .12s, background .12s, border-color .12s;
+  transition:transform .12s, box-shadow .12s, background .12s, border-color .12s, opacity .2s;
 }
-.badge{background:#d4b595;color:#fff;padding:4px 10px;border-radius:8px;}
+
+/* ── 삽화 ─────────────────────────────────────────────────────── */
+.art{
+  margin:-26px -22px 18px;border-bottom:2px solid #e7d7bb;background:#f6ead6;
+  line-height:0;position:relative;
+}
+.art img{display:block;width:100%;height:auto}
+.art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 26px rgba(120,86,44,.18);
+}
+.cardart{
+  margin:16px auto 4px;max-width:300px;border-radius:14px;overflow:hidden;
+  border:2px solid #d9bd8c;background:#f6ead6;line-height:0;
+  box-shadow:0 8px 22px rgba(120,86,44,.22);
+}
+.cardart img{display:block;width:100%;height:auto}
 
 /* ── 표지 ─────────────────────────────────────────────────────── */
-.cover{text-align:center;padding:32px 22px 26px;position:relative;overflow:hidden}
-.cover::before{
-  content:"";position:absolute;inset:8px;border:1px dashed rgba(196,154,108,.45);
-  border-radius:14px;pointer-events:none;
-}
+.cover{text-align:center;padding:0 22px 26px}
+.cover .cover-top{padding:26px 0 0}
+.cover .art{margin-top:0}
 .cover .kicker{
   display:inline-block;font-size:11px;letter-spacing:.22em;color:var(--deep);
-  font-weight:700;margin-bottom:14px;
+  font-weight:700;margin-bottom:12px;
 }
 .cover h1{
   font-size:30px;line-height:1.32;color:#7a5a34;letter-spacing:-.02em;
   font-weight:900;text-shadow:0 1px 0 #fff;
 }
 .cover h1 em{font-style:normal;color:var(--accent)}
-.cover .lead{
-  margin-top:14px;font-size:14px;line-height:1.85;color:#7d6949;
-}
+.cover .lead{margin-top:12px;font-size:14px;line-height:1.85;color:#7d6949}
 .cover .lead b{color:var(--accent)}
-.emblems{display:flex;justify-content:center;gap:10px;margin:22px 0 6px}
-.emblem{
-  width:60px;display:flex;flex-direction:column;align-items:center;gap:6px;
-}
+.emblems{display:flex;justify-content:center;gap:10px;margin:18px 0 4px}
+.emblem{width:60px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .emblem .disc{
   width:46px;height:46px;border-radius:50%;background:#fff6e8;
   border:1.5px solid #ecdcc0;display:flex;align-items:center;justify-content:center;
@@ -96,39 +113,57 @@ body{
 .emblem .disc svg{width:26px;height:26px;display:block}
 .emblem span{font-size:10px;color:#97794f;letter-spacing:-.02em;white-space:nowrap}
 .cover .howto{
-  margin-top:20px;font-size:12px;color:#a18a68;line-height:1.7;
+  margin-top:16px;font-size:12px;color:#a18a68;line-height:1.7;
   border-top:1px dashed #eadcc4;padding-top:14px;
 }
 .cover .btn.start{
-  margin-top:20px;background:linear-gradient(180deg,#d8a866,#c98a3d);color:#fff;
+  margin-top:18px;background:linear-gradient(180deg,#d8a866,#c98a3d);color:#fff;
   font-size:16.5px;letter-spacing:.02em;border-color:#b9833a;
   box-shadow:0 5px 0 #a97433,0 8px 16px rgba(169,116,51,.28);
 }
 .cover .btn.start:active{transform:translateY(3px);box-shadow:0 2px 0 #a97433}
 .cover .tiny{margin-top:12px;font-size:11px;color:#ab977a;letter-spacing:.02em}
 
+/* ── 도감 버튼 ────────────────────────────────────────────────── */
+.btn.codex{
+  margin-top:10px;background:#fffaf1;color:#7d5f38;font-size:13.5px;
+  box-shadow:0 1px 0 rgba(196,154,108,.18);
+}
+.btn.codex:active{background:#f7ecd8}
+@media (hover:hover){.btn.codex:hover{background:#f9efdd;border-color:#dcc199}}
+.btn.codex b{color:var(--accent)}
+
 /* ── 진행 표시 ────────────────────────────────────────────────── */
-.prog{margin-bottom:14px}
+.prog{margin-bottom:12px}
 .prog .row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#a8906c;letter-spacing:.02em}
 .prog .row b{color:var(--accent);font-weight:800}
 .bar{height:6px;background:#f0e2cb;border-radius:99px;margin-top:7px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e8d0b3,#c98a3d);transition:width .28s ease}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e8d0b3,#c98a3d);transition:width .34s ease}
 
 /* ── 장면 ─────────────────────────────────────────────────────── */
 .scene-no{font-size:10.5px;letter-spacing:.18em;color:#c0ab8b;font-weight:700;margin-bottom:8px}
 .title{font-size:21px;font-weight:900;color:#6b5030;line-height:1.4;letter-spacing:-.02em}
 .title::after{content:"";display:block;width:34px;height:3px;border-radius:2px;background:#e5d0ac;margin-top:10px}
-.story{font-size:15px;line-height:1.95;white-space:pre-line;margin:14px 0 20px;color:#584631}
+.story{font-size:15px;line-height:1.95;white-space:pre-line;margin:14px 0 18px;color:#584631}
 .choice{
   text-align:left;background:#fdf3e2;margin-top:10px;
   font-size:14.5px;line-height:1.55;color:#5c4930;
   box-shadow:0 1px 0 rgba(196,154,108,.15);
 }
 .choice:active{transform:translateY(1px)}
-@media (hover:hover){.choice:hover{background:#f8e9d1;border-color:#dcc199}}
+@media (hover:hover){.choice:hover{background:#f8e9d1;border-color:#dcc199;transform:translateY(-1px)}}
+.card.choosing .choice{opacity:.36;pointer-events:none;filter:blur(.6px)}
+.beat{
+  margin-top:12px;font-size:14px;line-height:1.8;color:#6b5030;
+  background:#fdf3e2;border:1.5px dashed #e0c9a0;border-radius:12px;
+  padding:12px 14px;animation:beatIn .28s ease both;
+}
+.beat::before{content:"— ";color:#c49a6c}
+@keyframes beatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ── 결과 ─────────────────────────────────────────────────────── */
 .result{text-align:center}
+.result.bare{padding-top:0}
 .result .top{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:6px}
 .result .disc{
   width:66px;height:66px;border-radius:50%;background:#fff6e8;border:1.5px solid #ecdcc0;
@@ -136,26 +171,8 @@ body{
   box-shadow:0 3px 10px rgba(196,154,108,.18);
 }
 .result .disc svg{width:36px;height:36px}
-.badge{display:inline-block;font-size:11px;letter-spacing:.06em;padding:4px 12px;border-radius:99px;font-weight:700}
+.badge{display:inline-block;font-size:11px;letter-spacing:.06em;padding:4px 12px;border-radius:99px;font-weight:700;background:#d4b595;color:#fff}
 .badge.h{background:linear-gradient(180deg,#8f6cb8,var(--hidden));box-shadow:0 2px 8px rgba(122,90,160,.3)}
-/* ── 코짱 동화 삽화 (320x180, 모바일·데스크톱 공용) ───────────────── */
-.illo-box{
-  border-radius:14px;overflow:hidden;border:1.5px solid #e0c9a0;margin:14px 0;
-  background:#fffaf0;line-height:0;box-shadow:0 2px 8px rgba(196,154,108,.12);
-}
-.illo-box svg{display:block;width:100%;height:auto}
-.cover .illo-box{margin:18px 0 4px}
-/* ── 광고 슬롯 · 결과 카드 맨 아래 ───────────────────────────── */
-/* 승인·충전 전에는 data-ad-status="unfilled" 로 높이만 잡아 빈 공간을 만든다.
-   그래서 ① 슬롯은 빈 높이(min-height)를 두지 않고
-   ② 미충전 ins 와 그 슬롯은 통째로 숨긴다 (승인 후 filled 되면 자동으로 다시 보임). */
-.ad-slot{margin:24px 0 2px;min-height:0;overflow:hidden}
-.ad-slot ins{display:block}
-.ad-slot ins[data-ad-status="unfilled"]{display:none !important}
-.ad-slot:has(ins[data-ad-status="unfilled"]){display:none !important;margin:0}
-.site-foot .foot-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 15px;margin-bottom:9px;font-size:12px}
-.site-foot .foot-nav a{color:#9fb0c9;text-decoration:underline;text-underline-offset:3px}
-.site-foot .foot-nav a:hover{color:#e2c99a}
 .rname{font-size:23px;font-weight:900;line-height:1.42;color:#6b5030;margin:12px 0 6px;letter-spacing:-.02em}
 .rname strong{color:var(--accent)}
 .rtag{font-size:12.5px;color:#9b8563;letter-spacing:.02em}
@@ -167,6 +184,20 @@ body{
 }
 .sec p{font-size:14px;line-height:1.85;white-space:pre-line;color:#584631}
 
+/* ── 4축 성향 그래프 ─────────────────────────────────────────── */
+.axes{margin-top:18px;text-align:left;background:#fffaf1;border:1.5px solid #eadcc4;border-radius:14px;padding:14px 15px 12px}
+.axes .axes-t{font-size:11.5px;font-weight:800;color:#8a6a3c;letter-spacing:.03em;margin-bottom:10px}
+.ax{display:flex;align-items:center;gap:9px;margin-top:8px}
+.ax span{flex:0 0 62px;font-size:11.5px;color:#7d6749;letter-spacing:-.01em}
+.ax i{flex:1 1 auto;height:9px;border-radius:99px;background:#f0e2cb;overflow:hidden;display:block}
+.ax i b{display:block;height:100%;border-radius:99px;transition:width .5s ease}
+.ax em{flex:0 0 34px;font-style:normal;font-size:11px;font-weight:700;color:#9b8563;text-align:right}
+.ax.top span,.ax.top em{color:#8a6a3c;font-weight:800}
+
+.newchip{
+  display:inline-block;margin-top:10px;font-size:11px;font-weight:800;color:#7a5a34;
+  background:#fdf0d8;border:1px solid #e7d0a6;border-radius:99px;padding:3px 10px;
+}
 .cta-wrap{margin-top:24px}
 .btn.coupang{
   background:linear-gradient(180deg,#d3ab7f,#bf8f57);color:#fff;font-size:14.5px;
@@ -175,21 +206,24 @@ body{
   text-decoration:none;text-align:center;
 }
 .btn.coupang:active{transform:translateY(3px);box-shadow:0 1px 0 #a1743f}
-.disclosure{
-  font-size:11px;line-height:1.65;color:#8a7455;margin-top:9px;text-align:center;
-  letter-spacing:-.01em;
-}
+.disclosure{font-size:11px;line-height:1.65;color:#8a7455;margin-top:9px;text-align:center;letter-spacing:-.01em}
 .btn-row{display:flex;gap:8px;margin-top:18px}
-.btn.ghost{
-  background:#fffaf1;color:#7d6749;font-size:13.5px;
-  box-shadow:none;
-}
+.btn.ghost{background:#fffaf1;color:#7d6749;font-size:13.5px;box-shadow:none}
 .btn.ghost:active{background:#f7ecd8}
 .note{margin-top:16px;font-size:11.5px;color:#a08a63;line-height:1.7;text-align:center}
 .foot{text-align:center;font-size:10.5px;color:#b6a284;margin-top:14px;line-height:1.7;padding:0 6px}
 
-/* ── 개발자 응원(후원) 링크 ──────────────────────────────────── */
+/* ── 광고 슬롯 (미충전이면 통째로 접힘) ─────────────────────── */
+.ad-slot{margin:24px 0 2px;min-height:0;overflow:hidden}
+.ad-slot ins{display:block}
+.ad-slot ins[data-ad-status="unfilled"]{display:none !important}
+.ad-slot:has(ins[data-ad-status="unfilled"]){display:none !important;margin:0}
+
+/* ── 후원 ─────────────────────────────────────────────────────── */
 .site-foot{text-align:center;margin:16px 0 4px;padding:0 6px}
+.site-foot .foot-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 15px;margin-bottom:9px;font-size:12px}
+.site-foot .foot-nav a{color:#9fb0c9;text-decoration:underline;text-underline-offset:3px}
+.site-foot .foot-nav a:hover{color:#e2c99a}
 .site-foot .support{
   display:inline-block;font-size:12px;font-weight:700;color:#8a6a3c;text-decoration:none;
   background:#fffaf1;border:1.5px solid #e7d7bb;border-radius:99px;padding:9px 16px;
@@ -203,11 +237,53 @@ body{
   border-bottom:1.5px dashed #dcc199;padding-bottom:2px;
 }
 
+/* ── 전생 도감 ───────────────────────────────────────────────── */
+.cx{
+  position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(58,44,28,.52);backdrop-filter:blur(3px);animation:cxIn .22s ease both;
+  padding:0;
+}
+@keyframes cxIn{from{opacity:0}to{opacity:1}}
+@media (min-width:560px){.cx{align-items:center}}
+.cx-panel{
+  width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border:3px solid #d4b595;border-radius:20px 20px 0 0;
+  box-shadow:0 -8px 40px rgba(58,44,28,.34);
+  background-image:radial-gradient(#f3e5cf 15%, transparent 16%);background-size:16px 16px;
+  padding:20px 18px 26px;animation:cxUp .26s cubic-bezier(.2,.7,.2,1) both;
+}
+@media (min-width:560px){.cx-panel{border-radius:20px;max-height:84vh}}
+@keyframes cxUp{from{transform:translateY(28px);opacity:.6}to{transform:none;opacity:1}}
+.cx-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.cx-head h2{font-size:18px;font-weight:900;color:#6b5030;letter-spacing:-.02em;flex:1 1 auto}
+.cx-head .cnt{font-size:12px;font-weight:700;color:#a48a63;white-space:nowrap}
+.cx-close{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1.5px solid #e0c9a0;
+  background:#fffaf1;color:#8a6a3c;font-size:17px;line-height:1;cursor:pointer;font-family:var(--font);
+}
+.cx-sub{font-size:11.5px;color:#a48a63;line-height:1.65;margin:2px 0 14px}
+.cx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cx-item{border:1.5px solid #e7d7bb;border-radius:12px;overflow:hidden;background:#fdf6ea;position:relative}
+.cx-item .thumb{position:relative;aspect-ratio:2/3;overflow:hidden;background:#eadcc4;line-height:0}
+.cx-item .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cx-item.lock .thumb img{filter:grayscale(1) brightness(.18) contrast(1.1);opacity:.85}
+.cx-item .lockmark{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#f6e8cf;text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+.cx-item .nm{font-size:10.5px;line-height:1.3;color:#6b5030;padding:6px 6px 7px;font-weight:700;text-align:center}
+.cx-item.lock .nm{color:#b09a78;font-weight:600}
+.cx-item .hchip{
+  position:absolute;top:5px;right:5px;font-size:8.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#8f6cb8,var(--hidden));border-radius:99px;padding:2px 6px;
+}
+.cx-foot{margin-top:16px;font-size:11px;color:#b09a78;text-align:center;line-height:1.7}
+
 /* ── 토스트 ───────────────────────────────────────────────────── */
 #toast{
   position:fixed;left:50%;bottom:34px;transform:translate(-50%,24px);
   background:rgba(74,59,42,.94);color:#fff;font-size:13px;padding:11px 20px;border-radius:99px;
-  opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;z-index:50;
+  opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;z-index:150;
   box-shadow:0 6px 18px rgba(0,0,0,.22);white-space:nowrap;max-width:88vw;
 }
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -215,17 +291,19 @@ body{
 @media (max-width:360px){
   body{padding:12px 10px 30px}
   .card{padding:22px 16px;border-width:2.5px}
+  .art{margin:-22px -16px 16px}
   .cover h1{font-size:26px}
   .title{font-size:19px}
   .rname{font-size:20px}
   .emblem{width:52px}
   .emblem .disc{width:42px;height:42px}
+  .ax span{flex-basis:56px;font-size:11px}
 }
 </style>
 </head>
 <body>
 
-<!-- [코짱] 자식 페이지(게임) 메인 복귀 버튼 — <body> 최상단 헤더 자리에 1줄 추가 -->
+<!-- [코짱] 자식 페이지(게임) 메인 복귀 버튼 -->
 <div class="home-bar" style="position:sticky;top:0;z-index:99;background:rgba(15,23,42,.92);backdrop-filter:blur(6px);padding:10px 14px;border-radius:12px">
   <a href="https://decisionmaker.kr/" style="color:#f8fafc;text-decoration:none;font-size:14px;font-weight:700">🏠 decisionmaker 메인으로</a>
 </div>
@@ -294,30 +372,30 @@ const S={
 37:{t:"전생의 별",x:"당신의 전생이 하나의 별이 됩니다.\n그 빛이 이번 생의 하늘로 떠오릅니다.",c:[{l:"a. 별을 따라 이번 생으로 돌아간다",n:0,s:{}},{l:"b. 별에게 작별 인사를 건넨다",n:0,s:{}},{l:"c. 별빛을 가슴에 품는다",n:0,s:{}}]}
 };
 const R={
-socrates:{n:"소크라테스",tag:"철학·탐구형",i:"고대 그리스의 철학자. \"나는 안다, 나는 아무것도 모른다는 것을\"이라 말하며 평생을 질문으로 살았습니다.",w:"끝까지 '왜?'를 물었던 당신. 답보다 질문을 던지던 그 습관이 바로 전생의 당신이었어요.",g:"어떤 일이든 겉만 보지 않고 속을 파고드는 통찰력. 대화에서 상대를 계속 더 깊게 이끄는 힘이 있습니다.",x:"이번 생에는 결정을 미루며 '더 생각해 볼까' 하다 기회를 흘려보내지 않도록 해요. 가끔은 몸이 먼저 움직여야 합니다."},
-davinci:{n:"레오나르도 다빈치",tag:"철학·탐구형",i:"그림, 해부, 발명, 건축까지. 모든 것에 호기심이 폭발하던 르네상스의 만능 천재입니다.",w:"그림에 궁금하면 해부학까지, 기계가 궁금하면 설계까지. 끝없이 옆길로 새던 호기심이 전생의 당신이었어요.",g:"하나를 파다가 열 개의 재능을 주워 오는 다재다능함. 분야를 가리지 않고 빠르게 배우는 힘이 있습니다.",x:"이번 생에는 시작만 하고 끝을 안 보는 습관만 조심하세요. 하나는 끝까지 완성해 내는 힘을 갖추면 만능 천재가 됩니다."},
-galileo:{n:"갈릴레오 갈릴레이",tag:"철학·탐구형",i:"\"그래도 지구는 돈다.\" 남들이 아니래도 자기 눈을 믿던 천문학자입니다.",w:"모두가 그렇다고 해도 내가 본 것이 다르면 그렇다고 안 넘어가던 고집이 전생의 당신이었어요.",g:"세간의 정답보다 직접 확인한 것을 믿는 주관. 틀린 말에 쉽게 휘둘리지 않는 눈이 밝습니다.",x:"이번 생에는 고집이 확신이 아니라 습관이 되지 않게 가끔은 남의 말을 끝까지 들어 보세요."},
-jangyeongsil:{n:"장영실",tag:"철학·탐구형",i:"조선의 과학기술 관료. 물시계, 측우기 등 손재주와 두뇌로 세상을 바꾼 발명가입니다.",w:"말로 하기보다 손으로 만들어서 보여 주던 사람. 묵묵히 부수고 만들기를 반복하던 전생의 당신이었어요.",g:"생각을 손으로 구현해 내는 실전 감각. 배운 것을 곧바로 만들어 내는 희귀한 재능입니다.",x:"이번 생에는 만든 것을 알리는 일도 중요해요. 세상이 알아봐 주길 기다리지만 말고 내가 먼저 보여 주세요."},
-archimedes:{n:"아르키메데스",tag:"철학·탐구형",i:"욕조에서 부력의 원리를 떠올리고 알몸으로 거리를 뛰었다는 전설의 몰입형 수학자입니다.",w:"한 가지 궁금함에 빠지면 밥도 잘 챙기지 않던 몰입러. 어느 날 갑자기 '유레카!'를 외치던 전생의 당신이었어요.",g:"몰입하면 세상이 안 보이는 집중력. 어려운 문제도 시간을 들여 반드시 풀어 내는 인내심이 있습니다.",x:"이번 생에는 몰입이 끝나면 주변 정리와 소통을 꼭 하세요. 천재적 발견보다 건강과 인간관계가 먼저입니다."},
-zhugeliang:{n:"제갈공명",tag:"전략·지략형",i:"삼국시대 촉한의 군사. 바람의 방향까지 읽어 적을 설계하던 전설의 참모입니다.",w:"싸우기 전에 판 전체를 그려 놓던 사람. 한 수 앞, 두 수 앞을 헤아리던 전생의 당신이었어요.",g:"복잡한 상황을 구조로 보는 시력. 위기에서도 차분히 다음 수를 두는 두뇌가 있습니다.",x:"이번 생에는 계산이 끝나면 실행 속도를 붙이세요. 완벽한 판보다 때가 된 움직임이 승부를 냅니다."},
-marcopolo:{n:"마르코 폴로",tag:"전략·지략형",i:"실크로드를 건너 중국 원나라까지 간 베네치아의 여행가이자 상인입니다.",w:"남들이 안 가는 길을 골라 걷던 모험가. 미지의 세계가 반가워 절벽 띄어 넘던 전생의 당신이었어요.",g:"새로운 환경에서도 금방 살아남는 적응력. 아무도 안 하는 길에서 기회를 후각으로 찾는 감각이 있습니다.",x:"이번 생에는 익숙한 것의 가치도 한 번씩 돌아보세요. 새로움만 좇다 놓치는 보물이 없게요."},
-noseonyeo:{n:"클레오파트라의 조향사",tag:"전략·지략형",i:"이집트의 마지막 여왕을 섬기며 향과 분위기로 마음을 읽던 궁정의 전략가입니다.",w:"방의 공기와 사람의 마음을 향처럼 은근하게 다루던 사람. 말보다 눈치와 배려로 승부하던 전생의 당신이었어요.",g:"사람의 숨은 마음을 읽는 정서 지능. 갈등하는 자리를 부드럽게 풀어 놓는 솜씨가 있습니다.",x:"이번 생에는 내 마음도 챙겨 주세요. 남의 기분만 맞추다 지치면 조향사의 재능도 빛을 잃습니다."},
-shinsaimdang:{n:"신사임당",tag:"전략·지략형",i:"조선 최고의 여성 화가이자 교육자. 고요하지만 디테일 하나 살아 있지 않은 그림을 남겼습니다.",w:"요란하지 않게, 그러나 놓치는 게 없던 관찰자. 조용히 세상을 들여다보던 전생의 당신이었어요.",g:"작은 차이와 변화를 알아채는 섬세한 눈. 기다림 끝에 확실한 결실을 만드는 힘이 있습니다.",x:"이번 생에는 잘하고 있는데도 스스로를 자주 의심하는 마음을 내려놓으세요. 관찰자인 당신이 제일 잘 알아요."},
-chusaek:{n:"야행성 책사",tag:"전략·지략형 · 히든",i:"낮에는 평범하지만, 밤이 되면 머리가 미쳐 돌아가는 전설의 참모. 역사 뒤편의 무명의 영웅입니다.",w:"밤에 만원 속에서 떠오른 생각, 낮의 사람들과 다르게 깊던 그 감각. 전생의 당신은 어둠 속에서 판을 짠 야행성 책사였어요.",g:"아무도 안 보는 시간에 스스로를 단련하는 자기 관리력. 위기의 밤에 가장 또렷해지는 두뇌가 있습니다.",x:"이번 생에는 좋은 생각을 밤에서 낮으로 꺼내 오세요. 새벽의 통찰이 낮의 결정이 되면 세상이 바뀝니다."},
-dajangjiangi:{n:"대장장이",tag:"실행·의리형",i:"불 앞에서 묵묵히 쇠를 두드리던 인내의 화신. 좋은 검은 하루아침에 나오지 않는다는 것을 아는 사람입니다.",w:"선택할 때마다 꾸준함을 고른 당신. 불티를 일관되게 두드리며 무언가를 빚어 내던 전생의 당신이었어요.",g:"지루한 반복을 견디는 초강력 인내심. 시간이 들수록 더 단단해지는 일에서 빛을 발합니다.",x:"이번 생에는 무기한 두드리기 전에 방향을 가끔 점검하세요. 열심히 빚은 쇠가 어디에 쓰일지도 중요합니다."},
-cheukho:{n:"이순신 함대의 척후병",tag:"실행·의리형",i:"명량과 노량의 바다에서, 위기일수록 눈이 번쩍 뜨이던 현장파 정찰병입니다.",w:"폭풍 속에서도 가장 먼저 상황을 살피러 나섰던 당신. 전장의 최전선을 지키던 전생의 당신이었어요.",g:"위기일수록 침착해지는 현장 감각. 남들이 우는 순간 움직이는 실전형 반사신경이 있습니다.",x:"이번 생에는 최전선만 서지 말고 가끔 뒤에서 쉬는 법도 배우세요. 척후병의 눈도 휴식이 필요합니다."},
-pasugun:{n:"성문을 지키던 파수꾼",tag:"실행·의리형",i:"한 번 서약한 성문을 밤낮으로 지키던 의리파. 별다른 영광은 없지만, 성은 그 덕에 무사했습니다.",w:"곤란한 자리에서 도망치지 않고 지켰던 당신. 아무도 칭찬해 주지 않아도 끝까지 서 있던 전생의 당신이었어요.",g:"한번 맡은 일은 반드시 끝까지 해내는 신뢰의 덕목. 당신이 있는 자리는 사람들이 안심합니다.",x:"이번 생에는 지키는 일과 지켜야 할 나를 구분하세요. 파수꾼이 지쳐 문을 열면 성도 위험합니다."},
-honggildong:{n:"홍길동",tag:"실행·의리형",i:"불의를 보면 참지 못하고 판 자체를 뒤집어 버린 전설의 의적입니다.",w:"부당한 걸 보면 몸이 먼저 반응했던 당신. 법보다 도리가 먼저였던 전생의 당신이었어요.",g:"정의감을 행동으로 옮기는 즉각적인 결단력. 약한 편에 서서 큰 판을 흔드는 카리스마가 있습니다.",x:"이번 생에는 분노가 실행 계획을 먼저 만나게 하세요. 판을 뒤집는 힘도 방향이 있어야 합니다."},
-yorisah:{n:"왕실 비밀 요리사",tag:"실행·의리형 · 히든",i:"왕의 혀를 사로잡아 권력자도 무장해제시키던 궁의 실력자. 요리 한 접시로 역사의 결정을 바꾸기도 했습니다.",w:"번쇄한 상황에서도 실력과 여유를 동시에 지켰던 당신. 한 그릇으로 왕의 마음을 움직이던 전생의 당신이었어요.",g:"남이 포기한 자리에서 결과를 만들어 내는 조용한 실력. 실속 있는 성과로 신뢰를 쌓는 감각이 있습니다.",x:"이번 생에는 실력을 숨기지 말고 내세우세요. 비밀 요리사인 당신도 이번 생에는 메뉴판이 필요합니다."},
-yusiwineun:{n:"떠돌이 음유시인",tag:"자유·감성형",i:"어디서든 이야기와 노래, 웃음을 파는 방랑 예술가. 주머니는 가볍지만 영혼은 풍만했습니다.",w:"정해진 자리 없이 흘러다니며 사람들과 웃던 당신. 오늘의 아침밥보다 오늘의 이야기를 먼저 챙기던 전생의 당신이었어요.",g:"어디서나 사람들과 금방 친해지는 온기. 힘든 시기에도 웃음을 만들어 내는 회복력이 있습니다.",x:"이번 생에는 떠도는 만큼 뿌리도 심으세요. 자유로운 영혼이 내일 밥과 고정 수입을 갖추면 무적입니다."},
-amhaengeosa:{n:"조선의 암행어사",tag:"자유·감성형 · 히든",i:"평소에는 허허실실 웃고 다니다가, 결정적 순간에 마패를 꺼내는 반전의 화신입니다.",w:"겉으로는 부드럽게 웃지만 정의로운 선택을 번번이 해냈던 당신. 민초의 편에 서서 판을 바로잡던 전생의 당신이었어요.",g:"겉과 속의 온도차를 무기로 쓰는 통찰. 위기의 순간에 결정적 한 방을 노리는 시간차 전략이 있습니다.",x:"이번 생에는 마패를 너무 오래 숨기지 마세요. 당신의 진짜 힘을 아는 사람이 옆에 있어야 합니다."},
-sagan:{n:"고대 도서관의 사서",tag:"자유·감성형",i:"알렉산드리아 도서관에서 혼자 조용히 세상의 지식을 모으던 수집가. 그가 정리한 서가 하나가 문명을 지키기도 했습니다.",w:"모르는 것을 발견하면 자기 것처럼 옆에 두던 당신. 세상의 지식을 한 권씩 모아 두던 전생의 당신이었어요.",g:"흩어진 정보를 체계로 모으는 정리력. 필요할 때 꺼내 쓰는 개인 아카이브를 만드는 습관이 있습니다.",x:"이번 생에는 모으기만 하지 말고 꺼내 보여 주세요. 사서의 서고가 세상과 만나야 도서관이 됩니다."},
-byeol:{n:"사막의 별 관측자",tag:"자유·감성형",i:"현실보다 큰 그림을 보던 낭만가. 사막 한복판에서 별의 위치를 읽어 상대를 길을 잃게 하거나 구해 주었습니다.",w:"지도보다 하늘을 먼저 올려다본 당신. 다들 발밑만 볼 때 별빛으로 방향을 찾던 전생의 당신이었어요.",g:"큰 그림과 먼 미래를 그려 내는 상상력. 침체된 분위기에서 희망의 방향을 제시하는 힘이 있습니다.",x:"이번 생에는 별만 보지 말고 오늘의 물도 챙기세요. 낭만과 현실의 균형이 관측자를 항해자로 만듭니다."},
-gom:{n:"말하는 곰의 단골 손님",tag:"자유·감성형 · 히든",i:"숲에서 만난 말하는 곰과 친구가 되어, 아무도 안 믿는 기적을 믿어 버린 행운아. 곰의 비밀 상점의 유일한 단골입니다.",w:"곰에게 꿀을 건넸고, 빛나는 열매도 두려워하지 않고 받아들인 당신. 세상이 안 믿는 기적을 순수하게 믿던 전생의 당신이었어요.",g:"호기심과 따뜻함이 함께 있는 마음가짐. 남들과 다른 기회가 당신에게 먼저 손을 흔듭니다.",x:"이번 생에도 기적을 믿되 계약서는 읽으세요. 곰의 상점에서도 영수증은 챙기는 사람이 되길."},
+socrates:{n:"광장의 무명 철학자",tag:"철학·탐구형",i:"이름을 남기지 않은 채 광장을 돌며 '왜?'를 물은 사람. 답을 가진 사람보다 질문을 오래 붙든 사람을 기억했습니다.",g:"겉으로 보이는 것 너머를 파고드는 눈. 대화에서 상대를 한 겹 더 깊게 끌어내는 힘입니다.",x:"이번 생에는 '조금만 더 생각해 볼까' 하다 기회를 흘려보내지 마세요. 가끔은 몸이 먼저 움직여야 합니다."},
+davinci:{n:"날개를 꿈꾸던 발명가",tag:"철학·탐구형",i:"그림을 그리다 해부를 하고, 해부를 하다 날개를 설계하던 사람. 작업실 벽에는 늘 끝나지 않은 도면이 붙어 있었습니다.",g:"하나를 파다가 열 개의 재능을 주워 오는 다재다능함. 분야를 가리지 않고 빠르게 배우는 힘이 있습니다.",x:"이번 생에는 시작만 하고 끝을 안 보는 습관만 조심하세요. 하나는 끝까지 완성해 내는 힘을 갖추면 만능 천재가 됩니다."},
+galileo:{n:"별을 쫓던 천문학자",tag:"철학·탐구형",i:"모두가 하늘은 움직이지 않는다 해도 자기 눈으로 본 것만 믿던 사람. 밤마다 지붕에 올라 별의 자리를 적었습니다.",g:"세간의 정답보다 직접 확인한 것을 믿는 주관. 틀린 말에 쉽게 휘둘리지 않는 눈이 밝습니다.",x:"이번 생에는 고집이 확신이 아니라 습관이 되지 않게, 가끔은 남의 말을 끝까지 들어 보세요."},
+jangyeongsil:{n:"물시계를 빚던 천재 장인",tag:"철학·탐구형",i:"말 대신 손으로 답한 장인. 물이 떨어지는 소리와 톱니의 박자를 맞추다 밤을 새웠습니다.",g:"생각을 손으로 구현해 내는 실전 감각. 배운 것을 곧바로 만들어 내는 희귀한 재능입니다.",x:"이번 생에는 만든 것을 알리는 일도 중요해요. 세상이 알아봐 주길 기다리지만 말고 내가 먼저 보여 주세요."},
+archimedes:{n:"모래 위 기하학자",tag:"철학·탐구형",i:"책상도 종이도 없던 자리에서 모래에 원을 그리고 증명을 끝내던 사람. 답이 떠오르면 옷도 안 챙기고 밖으로 뛰어나갔습니다.",g:"몰입하면 세상이 안 보이는 집중력. 어려운 문제도 시간을 들여 반드시 풀어 내는 인내심이 있습니다.",x:"이번 생에는 몰입이 끝나면 주변 정리와 소통을 꼭 하세요. 천재적 발견보다 건강과 인간관계가 먼저입니다."},
+zhugeliang:{n:"안개 속 백우선 책사",tag:"전략·지략형",i:"싸우기 전에 안개와 바람의 방향부터 읽던 참모. 부채를 접는 순간이 늘 지시가 끝나는 때였습니다.",g:"복잡한 상황을 구조로 보는 시력. 위기에서도 차분히 다음 수를 두는 두뇌가 있습니다.",x:"이번 생에는 계산이 끝나면 실행 속도를 붙이세요. 완벽한 판보다 때가 된 움직임이 승부를 냅니다."},
+marcopolo:{n:"실크로드의 항해 상인",tag:"전략·지략형",i:"낙타에 비단과 향신료를 싣고 사막과 바다를 번갈아 건넌 상인. 모르는 길에서도 값을 매기는 법을 먼저 배웠습니다.",g:"새로운 환경에서도 금방 살아남는 적응력. 아무도 안 하는 길에서 기회를 후각으로 찾는 감각이 있습니다.",x:"이번 생에는 익숙한 것의 가치도 한 번씩 돌아보세요. 새로움만 좇다 놓치는 보물이 없게요."},
+noseonyeo:{n:"왕국의 비밀 조향사",tag:"전략·지략형",i:"왕의 방에 들어가기 전, 향 하나로 그날의 기분을 먼저 읽던 사람. 어떤 자리에서는 말보다 향이 먼저 통했습니다.",g:"사람의 숨은 마음을 읽는 정서 지능. 갈등하는 자리를 부드럽게 풀어 놓는 솜씨가 있습니다.",x:"이번 생에는 내 마음도 챙겨 주세요. 남의 기분만 맞추다 지치면 조향사의 재능도 빛을 잃습니다."},
+shinsaimdang:{n:"먹과 풀잎의 화가",tag:"전략·지략형",i:"요란한 그림보다 풀잎 한 장의 결을 오래 들여다보던 화가. 남긴 것은 조용했지만 오래 보이는 그림이었습니다.",g:"작은 차이와 변화를 알아채는 섬세한 눈. 기다림 끝에 확실한 결실을 만드는 힘이 있습니다.",x:"이번 생에는 잘하고 있는데도 스스로를 자주 의심하는 마음을 내려놓으세요. 관찰자인 당신이 제일 잘 알아요."},
+chusaek:{n:"야행성 책사",tag:"전략·지략형 · 히든",i:"낮에는 평범한 사람, 밤이 되면 지도 위의 판을 다 뒤집던 참모. 이름은 어디에도 남지 않았습니다.",g:"아무도 안 보는 시간에 스스로를 단련하는 자기 관리력. 위기의 밤에 가장 또렷해지는 두뇌가 있습니다.",x:"이번 생에는 좋은 생각을 밤에서 낮으로 꺼내 오세요. 새벽의 통찰이 낮의 결정이 되면 세상이 바뀝니다."},
+dajangjiangi:{n:"대장장이",tag:"실행·의리형",i:"불 앞에서 하루 종일 같은 자리를 두드리던 사람. 좋은 날은 하루아침에 나오지 않는다는 것을 몸으로 알았습니다.",g:"지루한 반복을 견디는 초강력 인내심. 시간이 들수록 더 단단해지는 일에서 빛을 발합니다.",x:"이번 생에는 무기한 두드리기 전에 방향을 가끔 점검하세요. 열심히 빚은 쇠가 어디에 쓰일지도 중요합니다."},
+cheukho:{n:"거친 파도의 뱃머리 척후병",tag:"실행·의리형",i:"폭풍이 몰아쳐도 뱃머리에 매달려 앞을 보던 정찰병. 배가 흔들릴수록 눈만 또렷해졌습니다.",g:"위기일수록 침착해지는 현장 감각. 남들이 우는 순간 움직이는 실전형 반사신경이 있습니다.",x:"이번 생에는 최전선만 서지 말고 가끔 뒤에서 쉬는 법도 배우세요. 척후병의 눈도 휴식이 필요합니다."},
+pasugun:{n:"성문을 지키던 파수꾼",tag:"실행·의리형",i:"아무 일도 없는 밤을 지키는 것이 일인 사람. 칭찬은 없었지만 성은 그 덕에 무사했습니다.",g:"한번 맡은 일은 반드시 끝까지 해내는 신뢰의 덕목. 당신이 있는 자리는 사람들이 안심합니다.",x:"이번 생에는 지키는 일과 지켜야 할 나를 구분하세요. 파수꾼이 지쳐 문을 열면 성도 위험합니다."},
+honggildong:{n:"밤길을 가르던 가면 의적",tag:"실행·의리형",i:"낮에는 이름을 감추고, 밤에는 부당한 자들의 창고를 열던 사람. 훔친 것보다 돌려준 것이 많았습니다.",g:"정의감을 행동으로 옮기는 즉각적인 결단력. 약한 편에 서서 큰 판을 흔드는 카리스마가 있습니다.",x:"이번 생에는 분노가 실행 계획을 먼저 만나게 하세요. 판을 뒤집는 힘도 방향이 있어야 합니다."},
+yorisah:{n:"왕실 비밀 요리사",tag:"실행·의리형 · 히든",i:"왕의 혀를 사로잡아 권력의 결정까지 바꾼 궁의 실력자. 레시피는 종이에 남기지 않았습니다.",g:"남이 포기한 자리에서 결과를 만들어 내는 조용한 실력. 실속 있는 성과로 신뢰를 쌓는 감각이 있습니다.",x:"이번 생에는 실력을 숨기지 말고 내세우세요. 비밀 요리사인 당신도 이번 생에는 메뉴판이 필요합니다."},
+yusiwineun:{n:"떠돌이 음유시인",tag:"자유·감성형",i:"정해진 집 없이 길에서 이야기를 팔던 사람. 주머니는 가벼웠지만 만난 사람들은 그를 오래 기억했습니다.",g:"어디서나 사람들과 금방 친해지는 온기. 힘든 시기에도 웃음을 만들어 내는 회복력이 있습니다.",x:"이번 생에는 떠도는 만큼 뿌리도 심으세요. 자유로운 영혼이 내일 밥과 고정 수입을 갖추면 무적입니다."},
+amhaengeosa:{n:"조선의 암행어사",tag:"자유·감성형 · 히든",i:"평소에는 허허실실 웃고 다니다가, 결정적 순간에 마패를 꺼내는 사람. 마을마다 이름 없이 다녔습니다.",g:"겉과 속의 온도차를 무기로 쓰는 통찰. 위기의 순간에 결정적 한 방을 노리는 시간차 전략이 있습니다.",x:"이번 생에는 마패를 너무 오래 숨기지 마세요. 당신의 진짜 힘을 아는 사람이 옆에 있어야 합니다."},
+sagan:{n:"고대 도서관의 사서",tag:"자유·감성형",i:"아무도 찾지 않는 서가에서 두루마리를 옮겨 적던 사람. 그가 정리한 목록 하나가 문명을 건졌습니다.",g:"흩어진 정보를 체계로 모으는 정리력. 필요할 때 꺼내 쓰는 개인 아카이브를 만드는 습관이 있습니다.",x:"이번 생에는 모으기만 하지 말고 꺼내 보여 주세요. 사서의 서고가 세상과 만나야 도서관이 됩니다."},
+byeol:{n:"사막의 별 관측자",tag:"자유·감성형",i:"지도보다 하늘을 먼저 올려다보던 사람. 별의 자리를 읽어 길 잃은 이들을 데려다놓았습니다.",g:"큰 그림과 먼 미래를 그려 내는 상상력. 침체된 분위기에서 희망의 방향을 제시하는 힘이 있습니다.",x:"이번 생에는 별만 보지 말고 오늘의 물도 챙기세요. 낭만과 현실의 균형이 관측자를 항해자로 만듭니다."},
+gom:{n:"말하는 곰의 단골 손님",tag:"자유·감성형 · 히든",i:"숲에서 만난 말하는 곰과 친구가 된 사람. 아무도 믿지 않는 그 가게의 유일한 단골이었습니다.",g:"호기심과 따뜻함이 함께 있는 마음가짐. 남들과 다른 기회가 당신에게 먼저 손을 흔듭니다.",x:"이번 생에도 기적을 믿되 계약서는 읽으세요. 곰의 상점에서도 영수증은 챙기는 사람이 되길."},
 };
 function pick(score,flag){
  // 결과 20종이 3^10 = 59,049 경로 어디에서든 도달하도록 분기 조건을 정리한 수정본.
- // S(장면)·R(결과)은 원본 그대로이고, 이 함수만 교체되었다.
+ // S(장면)·R(결과 키)은 원본 그대로이고, 이 함수만 교체되었다.
  let g=k=>(score[k]||0);
  let order=["cur","act","emp","strat"].sort((a,b)=>g(b)-g(a));
  let main=order[0], second=g(order[1]), third=g(order[2]);
@@ -357,7 +435,7 @@ function track(eventType, extra){
 }
 
 /* ────────────────────────────────────────────────────────────────
-   화면 조립 (게임 로직 S / R / pick 은 위 검증본 그대로 사용)
+   v2 화면 조립 — 게임 로직 S / R / pick 은 위 검증본 그대로 사용
    ──────────────────────────────────────────────────────────────── */
 const LINKS = {
   cur:   "https://link.coupang.com/a/jbusSpMl2a",
@@ -373,71 +451,87 @@ const EMBLEM = {
 };
 const AXIS_LABEL = {cur:"철학·탐구",strat:"전략·지략",act:"돌파·실행",emp:"자유·감성"};
 const AXIS_COLOR = {cur:"#c98a3d",strat:"#a4814f",act:"#bf6f42",emp:"#ac8794"};
-const ILLUSTRATIONS = {"cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"270\" cy=\"35\" r=\"22\" fill=\"#e8d0b3\"/><circle cx=\"262\" cy=\"30\" r=\"20\" fill=\"#fdf6ec\"/>\n<g fill=\"#c98a3d\"><circle cx=\"40\" cy=\"30\" r=\"3\"/><circle cx=\"80\" cy=\"55\" r=\"2\"/><circle cx=\"150\" cy=\"25\" r=\"2.5\"/><circle cx=\"210\" cy=\"45\" r=\"2\"/><circle cx=\"300\" cy=\"90\" r=\"2.5\"/><circle cx=\"25\" cy=\"95\" r=\"2\"/></g>\n<path d=\"M60 60 L120 60 L140 75 L110 78 L50 78 Z\" fill=\"#d4b595\" opacity=\"0.6\"/>\n<path d=\"M260 60 L200 60 L180 75 L210 78 L270 78 Z\" fill=\"#d4b595\" opacity=\"0.6\"/>\n<rect x=\"95\" y=\"105\" width=\"130\" height=\"8\" rx=\"3\" fill=\"#c98a3d\"/>\n<path d=\"M160 113 L95 100 Q88 98 88 108 L88 150 Q88 158 95 156 L160 143 Z\" fill=\"#fffdf8\" stroke=\"#d4b595\" stroke-width=\"3\"/>\n<path d=\"M160 113 L225 100 Q232 98 232 108 L232 150 Q232 158 225 156 L160 143 Z\" fill=\"#fffdf8\" stroke=\"#d4b595\" stroke-width=\"3\"/>\n<path d=\"M105 118 L145 112 M105 130 L145 124 M105 142 L140 136 M175 112 L215 118 M175 124 L215 130 M175 136 L210 142\" stroke=\"#e8d0b3\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/>\n<path d=\"M155 125 Q160 118 165 125 L163 143 L157 143 Z\" fill=\"#c98a3d\"/>\n<g fill=\"#d4b595\"><rect x=\"70\" y=\"150\" width=\"10\" height=\"14\" rx=\"2\"/><rect x=\"240\" y=\"150\" width=\"10\" height=\"14\" rx=\"2\"/></g>\n</svg>", "socrates": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"45\" cy=\"40\" r=\"26\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<circle cx=\"160\" cy=\"70\" r=\"26\" fill=\"#d4b595\"/>\n<path d=\"M140 62 Q140 42 160 42 Q180 42 180 62 L180 72 Q180 78 174 78 L146 78 Q140 78 140 72 Z\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<circle cx=\"160\" cy=\"66\" r=\"17\" fill=\"#fdf6ec\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<circle cx=\"154\" cy=\"63\" r=\"1.8\" fill=\"#c98a3d\"/><circle cx=\"166\" cy=\"63\" r=\"1.8\" fill=\"#c98a3d\"/>\n<path d=\"M153 72 Q160 76 167 72\" stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M148 80 Q160 96 172 80 L170 102 L150 102 Z\" fill=\"#fffdf8\" stroke=\"#d4b595\" stroke-width=\"2.5\"/>\n<path d=\"M118 168 Q120 120 160 108 Q200 120 202 168 Z\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M148 112 L160 130 L172 112\" fill=\"none\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<rect x=\"215\" y=\"118\" width=\"58\" height=\"42\" rx=\"4\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M222 130 L266 130 M222 140 L266 140 M222 150 L252 150\" stroke=\"#e8d0b3\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M236 70 L236 44 M228 52 Q236 40 244 52\" stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<g fill=\"#d4b595\"><circle cx=\"30\" cy=\"140\" r=\"4\"/><circle cx=\"285\" cy=\"60\" r=\"3\"/><circle cx=\"255\" cy=\"30\" r=\"2.5\"/></g>\n</svg>", "davinci": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<g stroke=\"#d4b595\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M20 20 L60 60 M60 20 L20 60 M260 120 L300 160 M300 120 L260 160\"/></g>\n<path d=\"M100 60 L200 45 L215 85 L115 100 Z\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M105 62 L195 49 M108 72 L198 59 M112 82 L200 70\" stroke=\"#e8d0b3\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<circle cx=\"110\" cy=\"58\" r=\"6\" fill=\"#c98a3d\"/><circle cx=\"205\" cy=\"43\" r=\"6\" fill=\"#c98a3d\"/>\n<path d=\"M96 118 Q140 90 196 100 L240 112 Q250 116 244 122 L232 132 Q180 148 120 136 L94 128 Q88 124 96 118 Z\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M118 122 Q160 108 208 114\" stroke=\"#fffdf8\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M100 120 L88 138 M226 118 L242 136\" stroke=\"#c98a3d\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<g fill=\"#d4b595\"><circle cx=\"165\" cy=\"30\" r=\"3\"/><circle cx=\"250\" cy=\"40\" r=\"4\"/><circle cx=\"290\" cy=\"70\" r=\"2.5\"/><circle cx=\"35\" cy=\"100\" r=\"3\"/></g>\n<rect x=\"248\" y=\"148\" width=\"52\" height=\"20\" rx=\"4\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M256 158 L292 158 M256 152 L292 152 M256 164 L282 164\" stroke=\"#e8d0b3\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n</svg>", "galileo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<g fill=\"#c98a3d\"><circle cx=\"60\" cy=\"35\" r=\"2.5\"/><circle cx=\"120\" cy=\"25\" r=\"2\"/><circle cx=\"220\" cy=\"30\" r=\"3\"/><circle cx=\"280\" cy=\"50\" r=\"2\"/><circle cx=\"30\" cy=\"75\" r=\"2\"/><circle cx=\"300\" cy=\"100\" r=\"2.5\"/></g>\n<line x1=\"110\" y1=\"150\" x2=\"175\" y2=\"70\" stroke=\"#c98a3d\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n<line x1=\"160\" y1=\"150\" x2=\"120\" y2=\"88\" stroke=\"#d4b595\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<rect x=\"80\" y=\"150\" width=\"120\" height=\"8\" rx=\"4\" fill=\"#d4b595\"/>\n<rect x=\"150\" y=\"45\" width=\"14\" height=\"10\" rx=\"3\" fill=\"#c98a3d\" transform=\"rotate(-45 157 50)\"/>\n<g transform=\"translate(215 95) rotate(-18)\">\n<rect x=\"-8\" y=\"-26\" width=\"16\" height=\"52\" rx=\"8\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<rect x=\"8\" y=\"-20\" width=\"30\" height=\"12\" rx=\"5\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<rect x=\"38\" y=\"-16\" width=\"26\" height=\"8\" rx=\"4\" fill=\"#c98a3d\"/>\n</g>\n<g fill=\"#d4b595\"><circle cx=\"30\" cy=\"135\" r=\"3\"/><circle cx=\"55\" cy=\"150\" r=\"4\"/><circle cx=\"290\" cy=\"35\" r=\"3\"/><circle cx=\"255\" cy=\"150\" r=\"3\"/></g>\n<path d=\"M195 40 L200 30 L205 40 L215 42 L207 49 L209 59 L200 54 L191 59 L193 49 L185 42 Z\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"1.5\"/>\n</svg>", "jangyeongsil": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<rect x=\"105\" y=\"30\" width=\"110\" height=\"128\" rx=\"8\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<rect x=\"115\" y=\"40\" width=\"90\" height=\"14\" rx=\"4\" fill=\"#e8d0b3\"/>\n<circle cx=\"160\" cy=\"70\" r=\"9\" fill=\"#fdf6ec\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M160 61 L160 79 M151 70 L169 70\" stroke=\"#c98a3d\" stroke-width=\"2\"/>\n<g stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M120 92 A40 40 0 0 1 200 92\"/><path d=\"M130 100 A30 30 0 0 1 190 100\"/><path d=\"M140 108 A20 20 0 0 1 180 108\"/></g>\n<rect x=\"150\" y=\"108\" width=\"20\" height=\"26\" rx=\"3\" fill=\"#d4b595\"/>\n<path d=\"M148 134 L172 134 L168 150 L152 150 Z\" fill=\"#c98a3d\"/>\n<circle cx=\"160\" cy=\"155\" r=\"3\" fill=\"#c98a3d\"/>\n<circle cx=\"160\" cy=\"105\" r=\"4\" fill=\"#c98a3d\"/>\n<g fill=\"#d4b595\"><circle cx=\"45\" cy=\"60\" r=\"4\"/><circle cx=\"275\" cy=\"60\" r=\"4\"/><circle cx=\"35\" cy=\"130\" r=\"3\"/><circle cx=\"285\" cy=\"130\" r=\"3\"/></g>\n<path d=\"M30 30 Q40 20 50 30 M270 30 Q280 20 290 30\" stroke=\"#e8d0b3\" stroke-width=\"2.5\" fill=\"none\"/>\n</svg>", "archimedes": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"55\" cy=\"38\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<path d=\"M85 95 L235 95 L222 158 L98 158 Z\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<ellipse cx=\"160\" cy=\"95\" rx=\"75\" ry=\"12\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<path d=\"M100 105 Q130 118 160 108 Q190 98 220 108\" stroke=\"#d4b595\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M112 122 Q145 132 175 122 Q195 116 210 124\" stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n<path d=\"M95 98 Q85 78 95 60\" stroke=\"#c98a3d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n<g stroke=\"#c98a3d\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"#fffdf8\"><path d=\"M60 55 Q64 40 72 48 Q80 40 84 55 Q74 62 60 55\"/></g>\n<g fill=\"#d4b595\"><circle cx=\"70\" cy=\"85\" r=\"4\"/><circle cx=\"48\" cy=\"98\" r=\"3\"/><circle cx=\"62\" cy=\"70\" r=\"2.5\"/></g>\n<g transform=\"translate(240 45)\"><path d=\"M0 20 L6 0 L12 20 L22 6 L20 24 L34 18 L26 32 L40 34 L24 42 L36 50 L18 46 L20 62 L12 48 L2 60 L6 44 L-8 46 L4 34 L-10 26 Z\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2\"/></g>\n<path d=\"M262 118 Q250 132 262 144 Q276 156 264 166\" stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n</svg>", "zhugeliang": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"272\" cy=\"36\" r=\"24\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<g stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M78 128 Q70 70 96 40\"/><path d=\"M88 130 Q88 74 112 44\"/><path d=\"M98 132 Q104 80 128 52\"/><path d=\"M108 134 Q120 88 142 60\"/><path d=\"M118 136 Q136 96 154 68\"/><path d=\"M128 138 Q150 104 164 76\"/>\n</g>\n<ellipse cx=\"120\" cy=\"132\" rx=\"52\" ry=\"10\" fill=\"#d4b595\"/>\n<path d=\"M96 60 Q92 50 100 46\" stroke=\"#c98a3d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n<rect x=\"180\" y=\"105\" width=\"100\" height=\"46\" rx=\"5\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<g stroke=\"#e8d0b3\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M190 120 L270 120 M190 132 L262 132 M190 144 L250 144\"/></g>\n<path d=\"M198 128 L210 128 M222 140 L234 140\" stroke=\"#c98a3d\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M195 118 Q200 110 206 116 Q210 108 216 114\" stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n<g fill=\"#d4b595\"><circle cx=\"40\" cy=\"40\" r=\"3\"/><circle cx=\"150\" cy=\"26\" r=\"2.5\"/><circle cx=\"235\" cy=\"70\" r=\"3\"/><circle cx=\"290\" cy=\"90\" r=\"2.5\"/><circle cx=\"35\" cy=\"150\" r=\"3\"/></g>\n</svg>", "marcopolo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"48\" cy=\"34\" r=\"20\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<path d=\"M0 140 Q60 108 120 138 Q180 164 240 132 Q285 110 320 136 L320 180 L0 180 Z\" fill=\"#e8d0b3\" opacity=\"0.7\"/>\n<path d=\"M0 158 Q70 132 140 156 Q220 180 320 150 L320 180 L0 180 Z\" fill=\"#d4b595\" opacity=\"0.6\"/>\n<g transform=\"translate(180 92)\">\n<path d=\"M-14 18 Q-30 8 -28 -8 Q-24 -22 -8 -26 L14 -26 Q30 -20 30 -4 Q28 12 12 18 Z\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M-10 18 L-8 34 L24 34 L26 18\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M-4 34 Q-2 42 6 44\" stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"-8\" cy=\"-2\" r=\"2\" fill=\"#c98a3d\"/><circle cx=\"2\" cy=\"4\" r=\"2\" fill=\"#c98a3d\"/><circle cx=\"10\" cy=\"-4\" r=\"2\" fill=\"#c98a3d\"/>\n</g>\n<path d=\"M60 40 Q100 30 130 52 Q160 74 196 66\" stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"1 8\" stroke-linecap=\"round\"/>\n<g fill=\"#c98a3d\"><circle cx=\"60\" cy=\"40\" r=\"4\"/><circle cx=\"130\" cy=\"52\" r=\"4\"/><circle cx=\"196\" cy=\"66\" r=\"4\"/></g>\n<g fill=\"#d4b595\"><circle cx=\"250\" cy=\"40\" r=\"3\"/><circle cx=\"290\" cy=\"70\" r=\"3\"/><circle cx=\"35\" cy=\"100\" r=\"3\"/><circle cx=\"105\" cy=\"25\" r=\"2.5\"/></g>\n<path d=\"M255 150 Q265 138 275 150 Q285 162 275 170 L255 170 Q245 162 255 150\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<circle cx=\"265\" cy=\"158\" r=\"5\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2\"/>\n</svg>", "noseonyeo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"60\" cy=\"35\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<g transform=\"translate(140 95)\">\n<path d=\"M-26 -30 Q0 -46 26 -30 L20 40 Q0 50 -20 40 Z\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<rect x=\"-8\" y=\"-52\" width=\"16\" height=\"14\" rx=\"4\" fill=\"#d4b595\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M8 -50 Q22 -60 30 -52\" stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M-16 -18 Q0 -8 16 -18\" stroke=\"#e8d0b3\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M-14 6 Q0 14 14 6\" stroke=\"#e8d0b3\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"0\" cy=\"-6\" r=\"4\" fill=\"#c98a3d\"/>\n</g>\n<g stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M215 70 Q235 58 255 70 Q272 80 288 68\"/>\n<path d=\"M222 90 Q240 80 258 90 Q274 100 290 88\"/>\n<path d=\"M70 80 Q85 68 100 80 Q115 92 132 82\"/>\n</g>\n<path d=\"M40 140 Q60 128 80 140\" stroke=\"#e8d0b3\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<g fill=\"#d4b595\"><circle cx=\"48\" cy=\"118\" r=\"3\"/><circle cx=\"285\" cy=\"120\" r=\"3\"/><circle cx=\"35\" cy=\"55\" r=\"2.5\"/><circle cx=\"300\" cy=\"40\" r=\"2.5\"/></g>\n<path d=\"M235 135 Q250 125 262 138 Q272 150 258 158 L242 158 Q228 150 235 135\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<circle cx=\"249\" cy=\"146\" r=\"6\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2\"/>\n</svg>", "shinsaimdang": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"265\" cy=\"40\" r=\"24\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<g transform=\"translate(105 95) rotate(-28)\">\n<rect x=\"-4\" y=\"-52\" width=\"8\" height=\"70\" rx=\"4\" fill=\"#c98a3d\"/>\n<path d=\"M-4 18 Q-18 30 -12 48 Q0 58 12 48 Q18 30 4 18 Z\" fill=\"#d4b595\" stroke=\"#c98a3d\" stroke-width=\"2\"/>\n<path d=\"M0 40 L0 52\" stroke=\"#fffdf8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n</g>\n<ellipse cx=\"188\" cy=\"128\" rx=\"34\" ry=\"12\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M160 122 Q180 112 214 120\" stroke=\"#fffdf8\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<g fill=\"#c98a3d\"><circle cx=\"176\" cy=\"126\" r=\"2\"/><circle cx=\"192\" cy=\"122\" r=\"2\"/><circle cx=\"204\" cy=\"128\" r=\"2\"/></g>\n<g transform=\"translate(215 55)\">\n<circle cx=\"0\" cy=\"0\" r=\"15\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<g fill=\"#c98a3d\"><circle cx=\"0\" cy=\"-7\" r=\"2.5\"/><circle cx=\"6.5\" cy=\"3.5\" r=\"2.5\"/><circle cx=\"-6.5\" cy=\"3.5\" r=\"2.5\"/></g>\n<g stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M-2 -22 Q-6 -28 -1 -32 M8 -16 Q14 -22 10 -28\"/></g>\n</g>\n<g transform=\"translate(60 55)\" stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M0 0 Q10 -12 20 0 Q30 -12 40 0\"/>\n<path d=\"M4 8 Q14 -2 24 8\"/>\n</g>\n<g fill=\"#d4b595\"><circle cx=\"40\" cy=\"140\" r=\"3\"/><circle cx=\"290\" cy=\"105\" r=\"3\"/><circle cx=\"160\" cy=\"35\" r=\"2.5\"/><circle cx=\"285\" cy=\"160\" r=\"3\"/></g>\n<path d=\"M130 168 Q160 156 190 168\" stroke=\"#e8d0b3\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n</svg>", "chusaek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#4a4358\"/>\n<circle cx=\"250\" cy=\"45\" r=\"26\" fill=\"#fdf6ec\"/>\n<circle cx=\"240\" cy=\"40\" r=\"22\" fill=\"#4a4358\"/>\n<g fill=\"#fdf6ec\"><circle cx=\"50\" cy=\"35\" r=\"2\"/><circle cx=\"90\" cy=\"55\" r=\"2.5\"/><circle cx=\"130\" cy=\"28\" r=\"2\"/><circle cx=\"300\" cy=\"100\" r=\"2\"/><circle cx=\"30\" cy=\"90\" r=\"2.5\"/></g>\n<rect x=\"70\" y=\"110\" width=\"180\" height=\"10\" rx=\"4\" fill=\"#8a7455\"/>\n<path d=\"M100 110 L104 80 L120 80 L124 110 Z\" fill=\"#c98a3d\"/>\n<rect x=\"106\" y=\"62\" width=\"12\" height=\"18\" rx=\"5\" fill=\"#fdf6ec\" opacity=\"0.9\"/>\n<path d=\"M112 58 Q118 50 112 44 Q106 50 112 58\" fill=\"#e8d0b3\"/>\n<path d=\"M150 110 Q158 96 150 88 Q142 96 150 110\" fill=\"#d4b595\"/>\n<rect x=\"140\" y=\"110\" width=\"20\" height=\"4\" fill=\"#8a7455\"/>\n<ellipse cx=\"215\" cy=\"100\" rx=\"30\" ry=\"8\" fill=\"#fffdf8\"/>\n<path d=\"M190 96 Q215 86 240 96\" stroke=\"#d4b595\" stroke-width=\"2\" fill=\"none\"/>\n<path d=\"M195 92 Q215 84 235 92\" stroke=\"#d4b595\" stroke-width=\"2\" fill=\"none\"/>\n<g fill=\"#d4b595\" opacity=\"0.6\"><circle cx=\"45\" cy=\"140\" r=\"3\"/><circle cx=\"280\" cy=\"150\" r=\"3\"/><circle cx=\"160\" cy=\"150\" r=\"2.5\"/></g>\n</svg>", "dajangjiangi": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"55\" cy=\"35\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<path d=\"M95 100 L225 100 L210 145 L110 145 Z\" fill=\"#8a7455\"/>\n<path d=\"M105 100 L215 100 L205 112 L115 112 Z\" fill=\"#d4b595\"/>\n<rect x=\"140\" y=\"145\" width=\"45\" height=\"14\" fill=\"#c98a3d\"/>\n<rect x=\"100\" y=\"158\" width=\"130\" height=\"8\" rx=\"4\" fill=\"#d4b595\"/>\n<ellipse cx=\"160\" cy=\"92\" rx=\"24\" ry=\"10\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2\"/>\n<g stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M130 70 L122 55\"/><path d=\"M150 64 L150 48\"/><path d=\"M170 66 L178 50\"/><path d=\"M190 72 L200 60\"/>\n</g>\n<g fill=\"#e8d0b3\"><circle cx=\"122\" cy=\"52\" r=\"3\"/><circle cx=\"150\" cy=\"44\" r=\"3.5\"/><circle cx=\"181\" cy=\"47\" r=\"3\"/><circle cx=\"203\" cy=\"57\" r=\"2.5\"/></g>\n<g transform=\"translate(248 62) rotate(-40)\"><rect x=\"-4\" y=\"-8\" width=\"8\" height=\"52\" rx=\"4\" fill=\"#c98a3d\"/><rect x=\"-12\" y=\"-16\" width=\"24\" height=\"12\" rx=\"4\" fill=\"#8a7455\"/></g>\n<g fill=\"#d4b595\"><circle cx=\"35\" cy=\"110\" r=\"3\"/><circle cx=\"285\" cy=\"120\" r=\"3\"/><circle cx=\"40\" cy=\"150\" r=\"3\"/><circle cx=\"290\" cy=\"45\" r=\"2.5\"/></g>\n</svg>", "cheukho": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"268\" cy=\"38\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<path d=\"M0 132 Q55 112 110 130 Q170 150 225 128 Q275 110 320 130 L320 180 L0 180 Z\" fill=\"#e8d0b3\"/>\n<path d=\"M0 154 Q70 136 145 154 Q225 172 320 150 L320 180 L0 180 Z\" fill=\"#d4b595\"/>\n<path d=\"M80 130 Q95 118 115 126 L118 108 Q95 104 82 118 Z\" fill=\"#c98a3d\"/>\n<rect x=\"60\" y=\"122\" width=\"8\" height=\"30\" fill=\"#8a7455\"/>\n<line x1=\"70\" y1=\"128\" x2=\"95\" y2=\"96\" stroke=\"#c98a3d\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M88 100 Q98 90 108 96\" stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"105\" cy=\"97\" r=\"2\" fill=\"#fdf6ec\"/>\n<g stroke=\"#fffdf8\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M30 120 Q40 112 50 120\"/><path d=\"M150 118 Q160 110 170 118\"/><path d=\"M240 122 Q250 114 260 122\"/>\n</g>\n<g fill=\"#c98a3d\"><circle cx=\"200\" cy=\"60\" r=\"2.5\"/><circle cx=\"230\" cy=\"75\" r=\"2\"/><circle cx=\"175\" cy=\"45\" r=\"2\"/></g>\n<g fill=\"#d4b595\"><circle cx=\"35\" cy=\"60\" r=\"3\"/><circle cx=\"300\" cy=\"90\" r=\"3\"/><circle cx=\"55\" cy=\"90\" r=\"2.5\"/></g>\n</svg>", "pasugun": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"50\" cy=\"38\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<rect x=\"30\" y=\"60\" width=\"110\" height=\"105\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<path d=\"M30 60 L85 30 L140 60 Z\" fill=\"#d4b595\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<rect x=\"62\" y=\"105\" width=\"46\" height=\"60\" rx=\"20\" fill=\"#8a7455\"/>\n<circle cx=\"105\" cy=\"95\" r=\"4\" fill=\"#c98a3d\"/>\n<rect x=\"230\" y=\"70\" width=\"10\" height=\"95\" fill=\"#8a7455\"/>\n<circle cx=\"235\" cy=\"66\" r=\"7\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2\"/>\n<path d=\"M240 74 Q268 82 288 74 L288 96 Q266 106 240 98 Z\" fill=\"#c98a3d\"/>\n<path d=\"M228 140 Q224 120 228 104\" stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<rect x=\"222\" y=\"142\" width=\"13\" height=\"10\" rx=\"3\" fill=\"#d4b595\"/>\n<path d=\"M232 100 Q228 88 232 78\" stroke=\"#e8d0b3\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M180 160 Q200 130 220 160\" stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\"/>\n<g fill=\"#d4b595\"><circle cx=\"180\" cy=\"55\" r=\"3\"/><circle cx=\"290\" cy=\"40\" r=\"3\"/><circle cx=\"30\" cy=\"40\" r=\"2.5\"/><circle cx=\"290\" cy=\"160\" r=\"3\"/></g>\n</svg>", "honggildong": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"265\" cy=\"40\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<path d=\"M0 165 Q80 140 160 158 Q240 174 320 152 L320 180 L0 180 Z\" fill=\"#e8d0b3\"/>\n<path d=\"M20 130 Q60 60 120 30\" stroke=\"#8a7455\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M60 118 Q95 70 130 48\" stroke=\"#8a7455\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n<g transform=\"translate(190 70) rotate(-18)\">\n<path d=\"M-22 8 Q-24 -18 0 -22 Q24 -18 22 8 L14 12 L-14 12 Z\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<circle cx=\"-6\" cy=\"-4\" r=\"2\" fill=\"#c98a3d\"/><circle cx=\"6\" cy=\"-4\" r=\"2\" fill=\"#c98a3d\"/>\n<path d=\"M-8 2 Q0 8 8 2\" stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M-30 12 L30 12 Q34 2 26 0 L-26 0 Q-34 2 -30 12 Z\" fill=\"#d4b595\" stroke=\"#c98a3d\" stroke-width=\"2\"/>\n</g>\n<path d=\"M235 95 L262 60\" stroke=\"#c98a3d\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<rect x=\"255\" y=\"50\" width=\"10\" height=\"12\" rx=\"4\" fill=\"#8a7455\" transform=\"rotate(-35 260 56)\"/>\n<path d=\"M120 100 Q150 88 178 96\" stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"2 7\" stroke-linecap=\"round\"/>\n<g fill=\"#d4b595\"><circle cx=\"40\" cy=\"50\" r=\"3\"/><circle cx=\"290\" cy=\"120\" r=\"3\"/><circle cx=\"150\" cy=\"35\" r=\"2.5\"/><circle cx=\"300\" cy=\"35\" r=\"2.5\"/></g>\n</svg>", "yorisah": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"60\" cy=\"38\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<g transform=\"translate(160 108)\">\n<path d=\"M-52 -28 Q0 -44 52 -28 L46 40 Q0 52 -46 40 Z\" fill=\"#8a7455\"/>\n<ellipse cx=\"0\" cy=\"-28\" rx=\"52\" ry=\"12\" fill=\"#d4b595\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M-36 -20 Q0 -8 36 -20\" stroke=\"#e8d0b3\" stroke-width=\"3\" fill=\"none\"/>\n</g>\n<g stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" opacity=\"0.8\">\n<path d=\"M135 62 Q128 48 138 40 Q148 32 140 20\"/>\n<path d=\"M170 58 Q178 44 168 34 Q160 26 170 16\"/>\n<path d=\"M196 64 Q206 52 196 42\"/>\n</g>\n<g transform=\"translate(245 70) rotate(24)\"><rect x=\"-3\" y=\"-30\" width=\"7\" height=\"60\" rx=\"3\" fill=\"#c98a3d\"/><ellipse cx=\"0\" cy=\"-34\" rx=\"12\" ry=\"8\" fill=\"#d4b595\" stroke=\"#c98a3d\" stroke-width=\"2\"/></g>\n<path d=\"M80 130 Q70 116 82 106 Q92 98 84 88\" stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<g fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"2\"><circle cx=\"112\" cy=\"72\" r=\"7\"/><rect x=\"196\" y=\"68\" width=\"14\" height=\"10\" rx=\"3\"/><circle cx=\"222\" cy=\"66\" r=\"5\"/></g>\n<g fill=\"#d4b595\"><circle cx=\"35\" cy=\"70\" r=\"3\"/><circle cx=\"290\" cy=\"120\" r=\"3\"/><circle cx=\"35\" cy=\"150\" r=\"3\"/><circle cx=\"290\" cy=\"45\" r=\"2.5\"/></g>\n<rect x=\"90\" y=\"158\" width=\"140\" height=\"8\" rx=\"4\" fill=\"#e8d0b3\"/>\n</svg>", "yusiwineun": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"50\" cy=\"38\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<g transform=\"translate(150 105) rotate(-15)\">\n<path d=\"M-34 -30 Q-6 -44 22 -26 L34 6 Q20 40 -14 36 Q-38 26 -34 -30 Z\" fill=\"#d4b595\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<path d=\"M-22 -22 L20 24 M-10 -26 L28 16 M2 -28 L34 8\" stroke=\"#fffdf8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<circle cx=\"-16\" cy=\"-4\" r=\"3.5\" fill=\"#c98a3d\"/><circle cx=\"-4\" cy=\"8\" r=\"3.5\" fill=\"#c98a3d\"/><circle cx=\"8\" cy=\"18\" r=\"3.5\" fill=\"#c98a3d\"/>\n</g>\n<g fill=\"#c98a3d\"><circle cx=\"215\" cy=\"55\" r=\"3.5\"/><rect x=\"220\" y=\"58\" width=\"3\" height=\"16\"/><rect x=\"220\" y=\"58\" width=\"12\" height=\"3\"/></g>\n<g fill=\"#d4b595\"><circle cx=\"240\" cy=\"75\" r=\"3\"/><rect x=\"245\" y=\"78\" width=\"3\" height=\"14\"/></g>\n<path d=\"M40 150 Q110 128 180 148 Q250 166 320 140 L320 180 L0 180 L0 155 Q20 148 40 150 Z\" fill=\"#e8d0b3\"/>\n<g fill=\"#d4b595\"><circle cx=\"35\" cy=\"100\" r=\"3\"/><circle cx=\"290\" cy=\"50\" r=\"3\"/><circle cx=\"150\" cy=\"35\" r=\"2.5\"/><circle cx=\"300\" cy=\"100\" r=\"2.5\"/></g>\n<path d=\"M60 70 Q70 58 80 70\" stroke=\"#e8d0b3\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n</svg>", "amhaengeosa": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"265\" cy=\"42\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<ellipse cx=\"140\" cy=\"60\" rx=\"42\" ry=\"12\" fill=\"#d4b595\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M110 62 Q140 76 170 62\" stroke=\"#c98a3d\" stroke-width=\"2.5\" fill=\"none\"/>\n<path d=\"M108 60 Q106 50 116 48 M172 60 Q174 50 164 48\" stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n<rect x=\"118\" y=\"70\" width=\"44\" height=\"52\" rx=\"10\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<g fill=\"#c98a3d\"><circle cx=\"132\" cy=\"90\" r=\"2.5\"/><circle cx=\"148\" cy=\"90\" r=\"2.5\"/><path d=\"M132 102 Q140 108 148 102\" stroke=\"#c98a3d\" stroke-width=\"2\" fill=\"none\"/></g>\n<g transform=\"translate(228 100)\">\n<rect x=\"-26\" y=\"-30\" width=\"52\" height=\"60\" rx=\"10\" fill=\"#e8d0b3\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<rect x=\"-13\" y=\"-18\" width=\"26\" height=\"36\" rx=\"4\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2\"/>\n<path d=\"M-6 -10 L6 -10 M-6 -2 L6 -2 M-6 6 L2 6\" stroke=\"#c98a3d\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n</g>\n<path d=\"M150 122 L190 122\" stroke=\"#8a7455\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M100 130 Q140 142 180 130\" stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\"/>\n<g fill=\"#d4b595\"><circle cx=\"40\" cy=\"100\" r=\"3\"/><circle cx=\"300\" cy=\"140\" r=\"3\"/><circle cx=\"35\" cy=\"150\" r=\"3\"/><circle cx=\"290\" cy=\"60\" r=\"2.5\"/></g>\n<path d=\"M55 140 Q65 128 75 140\" stroke=\"#e8d0b3\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n</svg>", "sagan": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"55\" cy=\"38\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<rect x=\"60\" y=\"35\" width=\"200\" height=\"125\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<line x1=\"60\" y1=\"93\" x2=\"260\" y2=\"93\" stroke=\"#c98a3d\" stroke-width=\"3\"/>\n<g fill=\"#e8d0b3\"><rect x=\"75\" y=\"50\" width=\"12\" height=\"40\" rx=\"2\"/><rect x=\"92\" y=\"46\" width=\"12\" height=\"44\" rx=\"2\" fill=\"#d4b595\"/><rect x=\"109\" y=\"54\" width=\"12\" height=\"36\" rx=\"2\"/><rect x=\"130\" y=\"50\" width=\"12\" height=\"40\" rx=\"2\" fill=\"#d4b595\"/><rect x=\"147\" y=\"56\" width=\"12\" height=\"34\" rx=\"2\"/></g>\n<g fill=\"#e8d0b3\"><rect x=\"78\" y=\"110\" width=\"12\" height=\"44\" rx=\"2\" fill=\"#d4b595\"/><rect x=\"95\" y=\"116\" width=\"12\" height=\"38\" rx=\"2\"/><rect x=\"112\" y=\"108\" width=\"12\" height=\"46\" rx=\"2\" fill=\"#d4b595\"/><rect x=\"130\" y=\"114\" width=\"12\" height=\"40\" rx=\"2\"/></g>\n<g fill=\"#c98a3d\"><rect x=\"190\" y=\"52\" width=\"10\" height=\"38\" rx=\"2\"/><rect x=\"204\" y=\"58\" width=\"10\" height=\"32\" rx=\"2\" fill=\"#d4b595\"/><rect x=\"190\" y=\"108\" width=\"10\" height=\"44\" rx=\"2\" fill=\"#d4b595\"/><rect x=\"204\" y=\"102\" width=\"10\" height=\"50\" rx=\"2\"/></g>\n<path d=\"M230 60 Q240 48 250 60 Q260 48 270 60\" stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M235 125 Q245 113 255 125 Q265 113 275 125\" stroke=\"#d4b595\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"55\" cy=\"110\" r=\"4\" fill=\"#c98a3d\"/><circle cx=\"285\" cy=\"90\" r=\"4\" fill=\"#c98a3d\"/>\n<g fill=\"#d4b595\"><circle cx=\"35\" cy=\"70\" r=\"3\"/><circle cx=\"300\" cy=\"55\" r=\"3\"/><circle cx=\"30\" cy=\"150\" r=\"3\"/><circle cx=\"295\" cy=\"160\" r=\"3\"/></g>\n</svg>", "byeol": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#4a4358\"/>\n<circle cx=\"160\" cy=\"60\" r=\"30\" fill=\"#fdf6ec\"/>\n<path d=\"M160 38 L166 54 L183 54 L169 64 L175 81 L160 71 L145 81 L151 64 L137 54 L154 54 Z\" fill=\"#e8d0b3\"/>\n<g fill=\"#fdf6ec\"><circle cx=\"45\" cy=\"35\" r=\"2.5\"/><circle cx=\"90\" cy=\"55\" r=\"2\"/><circle cx=\"235\" cy=\"40\" r=\"2.5\"/><circle cx=\"285\" cy=\"70\" r=\"2\"/><circle cx=\"30\" cy=\"95\" r=\"2\"/><circle cx=\"300\" cy=\"115\" r=\"2.5\"/></g>\n<path d=\"M35 65 L70 78 M250 30 L272 45\" stroke=\"#fdf6ec\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\"0.7\"/>\n<path d=\"M0 135 Q70 108 150 132 Q230 156 320 126 L320 180 L0 180 Z\" fill=\"#d4b595\" opacity=\"0.85\"/>\n<path d=\"M0 155 Q90 132 180 152 Q255 168 320 150 L320 180 L0 180 Z\" fill=\"#8a7455\" opacity=\"0.7\"/>\n<circle cx=\"262\" cy=\"148\" r=\"8\" fill=\"#e8d0b3\" stroke=\"#fdf6ec\" stroke-width=\"2\"/>\n<circle cx=\"262\" cy=\"148\" r=\"3\" fill=\"#c98a3d\"/>\n</svg>", "gom": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\">\n<rect width=\"320\" height=\"180\" fill=\"#fdf6ec\"/>\n<circle cx=\"55\" cy=\"40\" r=\"22\" fill=\"#e8d0b3\" opacity=\"0.5\"/>\n<g transform=\"translate(130 100)\">\n<circle cx=\"-42\" cy=\"-38\" r=\"16\" fill=\"#d4b595\"/><circle cx=\"42\" cy=\"-38\" r=\"16\" fill=\"#d4b595\"/>\n<circle cx=\"0\" cy=\"0\" r=\"48\" fill=\"#d4b595\"/>\n<ellipse cx=\"0\" cy=\"14\" rx=\"26\" ry=\"18\" fill=\"#e8d0b3\"/>\n<circle cx=\"-18\" cy=\"-8\" r=\"5\" fill=\"#4a4358\"/><circle cx=\"18\" cy=\"-8\" r=\"5\" fill=\"#4a4358\"/>\n<ellipse cx=\"0\" cy=\"8\" rx=\"8\" ry=\"6\" fill=\"#4a4358\"/>\n<path d=\"M0 14 L0 24 M0 24 Q-8 30 -14 26 M0 24 Q8 30 14 26\" stroke=\"#4a4358\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n</g>\n<g transform=\"translate(240 85)\">\n<ellipse cx=\"0\" cy=\"0\" rx=\"42\" ry=\"30\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<path d=\"M-30 22 L-40 38 L-18 28 Z\" fill=\"#fffdf8\" stroke=\"#c98a3d\" stroke-width=\"2.5\"/>\n<g fill=\"#e8d0b3\"><circle cx=\"-16\" cy=\"-8\" r=\"3\"/><circle cx=\"-4\" cy=\"0\" r=\"3\"/><circle cx=\"8\" cy=\"-8\" r=\"3\"/><circle cx=\"16\" cy=\"4\" r=\"3\"/><circle cx=\"-8\" cy=\"10\" r=\"3\"/></g>\n</g>\n<g transform=\"translate(78 158)\"><ellipse cx=\"0\" cy=\"0\" rx=\"20\" ry=\"14\" fill=\"#c98a3d\"/><ellipse cx=\"0\" cy=\"-10\" rx=\"9\" ry=\"5\" fill=\"#e8d0b3\"/><path d=\"M-6 -14 Q0 -22 6 -14\" stroke=\"#8a7455\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></g>\n<g fill=\"#d4b595\"><circle cx=\"40\" cy=\"90\" r=\"3\"/><circle cx=\"300\" cy=\"140\" r=\"3\"/><circle cx=\"150\" cy=\"35\" r=\"2.5\"/></g>\n<path d=\"M30 140 Q40 128 50 140\" stroke=\"#e8d0b3\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n</svg>"};
+const AXIS_ORDER = ["cur","strat","act","emp"];
+const BEATS = {"1": ["뒤도 돌아보지 않고 달렸습니다. 발소리는 끝까지 따라왔습니다.", "숨을 죽이고 엎드렸습니다. 곰이 코를 킁킁대다 지나갑니다.", "꿀을 내밀자 곰이 손바닥을 핥았습니다. 이건 나중에 값이 붙을 인연입니다."], "11": ["물통을 들고 불 속으로 뛰어들었습니다. 눈썹이 타는 줄도 몰랐습니다.", "사람들을 밀어내며 동선부터 외쳤습니다. 불길이 길을 비켜 갔습니다.", "쇠와 귀중품부터 챙겼습니다. 나중에 이 쇠가 값을 합니다."], "12": ["열매를 베어 물었습니다. 입안이 잠시 환해지더니 몸이 가벼워졌습니다.", "냄새를 맡고, 이파리를 뜯어 보고, 먹지 않았습니다. 하마터면 큰일 날 뻔했습니다.", "\"먹으면 무엇을 내야 하지요.\" 노인이 웃으며 대가를 말했습니다."], "13": ["옷을 벗어 던지고 강에 뛰어들었습니다. 물살이 뼈를 때렸습니다.", "나뭇가지와 덩굴을 엮었습니다. 해 질 무렵 뗏목이 떠올랐습니다.", "뱃사공을 찾아갔습니다. 노를 빌리는 대신 이야기를 하나 건넸습니다."], "14": ["꼬마를 혼내고 주머니를 되찾았습니다. 등 뒤에서 욕이 날아왔습니다.", "사연을 다 듣고 빵을 쥐여 줬습니다. 꼬마가 길을 알려 주었습니다.", "꼬마를 정보원으로 삼았습니다. 골목의 소식이 그날부터 귀에 들어왔습니다."], "15": ["인장을 뜯었습니다. 읽는 순간, 이 편지를 주운 게 실수였음을 알았습니다.", "경비병에게 그대로 넘겼습니다. 돌아온 것은 의심의 눈빛이었습니다.", "품에 넣고 기다렸습니다. 때가 오면 이 종이 한 장이 값이 될 터입니다."], "16": ["문을 열어 숨겨 줬습니다. 새벽에 그는 아무 말 없이 사라졌습니다.", "사정과 보상을 물었습니다. 그는 잠시 침묵하다가 제안을 꺼냈습니다.", "문을 잠갔습니다. 다음 날 아침, 문 앞에 젖은 발자국만 남아 있었습니다."], "17": ["\"선봉에 서겠습니다.\" 성주가 고개를 끄덕였습니다.", "함정과 보급로를 짰습니다. 지도 위에 선이 그려지자 모두가 조용해졌습니다.", "협상으로 싸움을 막겠다고 했습니다. 성주가 처음으로 웃었습니다."], "18": ["필요한 만큼만 챙기고 나왔습니다. 양심이 가벼우니 발걸음도 가벼웠습니다.", "손대지 않고 문을 닫았습니다. 닫는 소리가 생각보다 컸습니다.", "이 돈이면 판을 뒤집을 수 있습니다. 밑천을 품고 돌아섰습니다."], "19": ["지갑을 들고 뛰었습니다. 주인이 몇 번이고 허리를 숙였습니다.", "일이 생기면 쓸 곳이 있다며 주머니에 넣었습니다. 마음 한구석이 무거웠습니다.", "누구 것이며 왜 여기 떨어졌는지부터 살폈습니다. 지갑에 단서가 있었습니다."], "20": ["무대에 올라 노래를 시작했습니다. 낯선 마을이 잠깐 집처럼 느껴졌습니다.", "구경꾼들의 수완을 눈으로 훔쳤습니다. 이 마을은 값이 매겨지는 곳이었습니다.", "사람들의 흐름을 읽고 먼저 자리를 잡았습니다. 축제가 끝나기 전에 할 일이 있습니다."], "21": ["내 짐부터 바다에 던졌습니다. 배가 조금씩 떠올랐습니다.", "물이 새는 곳을 찾아 막았습니다. 손바닥이 다 까졌습니다.", "사람들을 모아 노를 잡게 했습니다. 노래 하나로 배가 버텼습니다."], "22": ["큰소리로 큰일을 맡겠다고 했습니다. 궁 안이 술렁였습니다.", "누가 어디에 서 있는지부터 셌습니다. 말보다 그게 먼저였습니다.", "이 왕이 어떤 사람인지 궁금했습니다. 묻는 사이, 왕이 먼저 웃었습니다."], "23": ["\"세상을 바꾸고 싶습니다.\" 스승은 차만 한 잔 더 따랐습니다.", "\"답을 찾으러 왔습니다.\" 스승이 빈 잔을 밀어 주었습니다.", "\"같이 있고 싶어서 왔습니다.\" 스승이 잠시 눈을 감았습니다."], "24": ["몰래 열쇠를 구해 문을 열었습니다. 노인은 고맙다는 말 대신 이름을 물었습니다.", "무슨 죄인지 먼저 물었습니다. 노인이 오래 웃다가 이야기를 시작했습니다.", "간수를 꾀어냈습니다. 노인은 그 자리에서 사라졌고, 감옥은 조용해졌습니다."], "25": ["\"오늘이지요. 그리고 지금입니다.\" 현자가 길을 비켜 주었습니다.", "그 자리에 앉아 밤을 새웠습니다. 답은 아침에 왔습니다.", "질문을 돌려주었습니다. 현자가 크게 웃었습니다."], "26": ["숨이 붙은 쪽부터 살렸습니다. 다른 한 명은 손을 잡아 주었습니다.", "살려서 얻는 게 큰 쪽을 골랐습니다. 나중에 그 선택이 돌아왔습니다.", "둘 다 살릴 방법을 찾았습니다. 약을 반으로 나누고 밤새 지켰습니다."], "27": ["마음에 노래를 붙여 혼자 불렀습니다. 별이 조금 더 가까워 보였습니다.", "별의 움직임을 새겨 적었습니다. 이 장부는 나중에 값이 됩니다.", "별을 항해에 쓸 방법을 궁리했습니다. 바다로 나갈 이유가 하나 생겼습니다."], "28": ["백성들이 있는 쪽으로 걸어갔습니다. 발밑이 무거웠지만 후회는 없었습니다.", "승산 있는 쪽을 살폈습니다. 판이 읽히자 몸이 먼저 움직였습니다.", "안개 낀 쪽으로 돌아 들어갔습니다. 아무도 예상 못 한 자리에서 나타났습니다."], "29": ["수레를 끌고 주인을 찾아 나섰습니다. 사흘 만에 만났습니다.", "필요한 만큼만 떼어 두고 나머지는 그대로 두었습니다.", "수레에 남은 자국을 따라갔습니다. 길 끝에서 다른 이야기가 시작됐습니다."], "30": ["그림자가 손을 뻗기 전에 먼저 움직였습니다. 어둠이 갈라졌습니다.", "눈을 마주치고 이야기를 들었습니다. 밤이 길어졌습니다.", "정체를 꿰뚫어 봤습니다. 그림자가 한 걸음 물러섰습니다."], "31": ["웃음과 노래로 밤을 채웠습니다. 잔이 몇 번이나 다시 채워졌습니다.", "남은 이들의 앞날을 하나씩 정리해 두었습니다.", "평생 궁금했던 것을 다 물었습니다. 대답보다 표정이 오래 남았습니다."], "32": ["발명품을 모두에게 풀었습니다. 값은 붙지 않았고, 이름은 퍼졌습니다.", "왕에게 바쳤습니다. 상과 함께 궁의 방 하나가 생겼습니다.", "남는 부분을 다시 다듬었습니다. 완성이라는 말은 끝내 쓰지 않았습니다."], "33": ["비밀을 무덤까지 가져가기로 했습니다. 무게가 오래 남았습니다.", "비밀의 의미를 파고들었습니다. 알수록 더 조용해졌습니다.", "때가 오면 쓸 수 있게 품었습니다. 품은 것을 잊지는 않았습니다."], "34": ["남긴 작품과 기록을 골랐습니다. 종이 몇 장이 전부였습니다.", "지킨 사람들을 골랐습니다. 이름을 하나씩 불러 봤습니다.", "아무도 모르는 지도를 골랐습니다. 그것이 마지막 선물이었습니다."], "35": ["아쉬움 없이 문으로 걸어 들어갔습니다. 발걸음이 가벼웠습니다.", "문 너머를 살폈습니다. 한참 뒤에야 발을 들였습니다.", "함께 갈 사람을 기다렸습니다. 문은 서두르지 않았습니다."], "36": ["이번 생으로 돌아갑니다. 눈을 뜨면 다른 하루가 시작됩니다.", "빛 속의 목소리를 들었습니다. 무슨 말인지는 기억나지 않습니다.", "문틈으로 마지막으로 돌아봤습니다. 그 장면이 오래 남았습니다."], "37": ["별을 따라 이번 생으로 돌아왔습니다. 등 뒤에서 빛이 따라왔습니다.", "별에게 작별 인사를 건넸습니다. 별이 한 번 깜빡였습니다.", "별빛을 가슴에 품었습니다. 이번 생에도 꺼내 볼 수 있게."]};
+const HIDDEN = ["chusaek", "yorisah", "amhaengeosa", "gom"];
+const ART = {"cover": "./assets/cover.webp","scene-1": "./assets/scene-01.webp","scene-11": "./assets/scene-11.webp","scene-12": "./assets/scene-12.webp","scene-13": "./assets/scene-13.webp","scene-14": "./assets/scene-14.webp","scene-15": "./assets/scene-15.webp","scene-16": "./assets/scene-16.webp","scene-17": "./assets/scene-17.webp","scene-18": "./assets/scene-18.webp","scene-19": "./assets/scene-19.webp","scene-20": "./assets/scene-20.webp","scene-21": "./assets/scene-21.webp","scene-22": "./assets/scene-22.webp","scene-23": "./assets/scene-23.webp","scene-24": "./assets/scene-24.webp","scene-25": "./assets/scene-25.webp","scene-26": "./assets/scene-26.webp","scene-27": "./assets/scene-27.webp","scene-28": "./assets/scene-28.webp","scene-29": "./assets/scene-29.webp","scene-30": "./assets/scene-30.webp","scene-31": "./assets/scene-31.webp","scene-32": "./assets/scene-32.webp","scene-33": "./assets/scene-33.webp","scene-34": "./assets/scene-34.webp","scene-35": "./assets/scene-35.webp","scene-36": "./assets/scene-36.webp","scene-37": "./assets/scene-37.webp","result-socrates": "./assets/result-socrates.webp","result-davinci": "./assets/result-davinci.webp","result-galileo": "./assets/result-galileo.webp","result-jangyeongsil": "./assets/result-jangyeongsil.webp","result-archimedes": "./assets/result-archimedes.webp","result-zhugeliang": "./assets/result-zhugeliang.webp","result-marcopolo": "./assets/result-marcopolo.webp","result-noseonyeo": "./assets/result-noseonyeo.webp","result-shinsaimdang": "./assets/result-shinsaimdang.webp","result-chusaek": "./assets/result-chusaek.webp","result-dajangjiangi": "./assets/result-dajangjiangi.webp","result-cheukho": "./assets/result-cheukho.webp","result-pasugun": "./assets/result-pasugun.webp","result-honggildong": "./assets/result-honggildong.webp","result-yorisah": "./assets/result-yorisah.webp","result-yusiwineun": "./assets/result-yusiwineun.webp","result-amhaengeosa": "./assets/result-amhaengeosa.webp","result-sagan": "./assets/result-sagan.webp","result-byeol": "./assets/result-byeol.webp","result-gom": "./assets/result-gom.webp"};
+const CODEX_KEY = "pastlife.codex.v2";
 const AD_SLOT = '<div class="ad-slot" aria-label="광고"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6250048545024645" data-ad-slot="2565528432" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';
 
+const app = document.getElementById("app");
+let sc=1,step=0,score={},flag={},hist=[];
+let busy=false;
+
+function sceneArt(id){ return ART["scene-"+id]; }
+function resultArt(k){ return ART["result-"+k]; }
 function keyOfResult(r){
   for(const k in R){ if(R[k]===r) return k; }
   return null;
 }
-function illoHTML(key){
-  const svg=ILLUSTRATIONS[key];
-  return svg?`<div class="illo-box">${svg}</div>`:"";
-}
-
 function axisOf(tag){
   if(tag.indexOf("철학")>=0||tag.indexOf("탐구")>=0)return "cur";
   if(tag.indexOf("전략")>=0||tag.indexOf("지략")>=0)return "strat";
   if(tag.indexOf("실행")>=0||tag.indexOf("의리")>=0||tag.indexOf("돌파")>=0)return "act";
   return "emp";
 }
-function emblemHTML(axis){return `<div class="disc" style="color:${AXIS_COLOR[axis]}">${EMBLEM[axis]}</div>`;}
+function emblemHTML(axis){ return '<div class="disc" style="color:'+AXIS_COLOR[axis]+'">'+EMBLEM[axis]+'</div>'; }
 
-let sc=1,step=0,score={},flag={},hist=[];
+/* ── 전생 도감 저장 (localStorage) ─────────────────────────── */
+function codexLoad(){
+  try{
+    const v = localStorage.getItem(CODEX_KEY);
+    if(!v) return [];
+    const a = JSON.parse(v);
+    return Array.isArray(a) ? a.filter(function(k){ return typeof k==="string"&&R[k]; }) : [];
+  }catch(e){ return []; }
+}
+function codexAdd(key){
+  try{
+    const a = codexLoad();
+    if(a.indexOf(key)>=0) return false;
+    a.push(key);
+    localStorage.setItem(CODEX_KEY, JSON.stringify(a));
+    return true;
+  }catch(e){ return false; }
+}
+function codexStat(){
+  const a = codexLoad();
+  const found = a.filter(function(k){ return R[k]; });
+  const h = found.filter(function(k){ return HIDDEN.indexOf(k)>=0; });
+  return {found:found, n:found.length, h:h.length};
+}
+function codexLabel(){
+  const s = codexStat();
+  return '📖 전생 도감 (<b>'+s.n+'</b>/20 · 히든 '+s.h+'/4)';
+}
 
+/* ── 표지 ──────────────────────────────────────────────────── */
 function cover(){
-  app.innerHTML=`<div class="card cover">
-  <div class="kicker">PAST LIFE TEST</div>
-  <h1>나의 전생은?<br><em>어떤 삶을 살았을까</em></h1>
-  <p class="lead">10번의 갈림길 앞에서, 마음이 끌리는 쪽을 고르세요.<br>그 선택들이 모여 <b>전생의 당신</b>을 그려 냅니다.</p>
-  ${illoHTML("cover")}
-  <div class="emblems">
-      <div class="emblem" style="color:#c98a3d"><div class="disc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M24 15.5c-3.6-2.6-8.5-2.9-13-1.6v20.4c4.5-1.3 9.4-1 13 1.6 3.6-2.6 8.5-2.9 13-1.6V13.9c-4.5-1.3-9.4-1-13 1.6Z"/>
-<path d="M24 15.5v20.4"/>
-<circle cx="37" cy="9.5" r="2.1" fill="currentColor" stroke="none"/></svg></div><span>철학·탐구</span></div>
-      <div class="emblem" style="color:#a4814f"><div class="disc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<rect x="8.5" y="8.5" width="31" height="31" rx="6.5"/>
-<path d="M8.5 24h31M24 8.5v31"/>
-<circle cx="17" cy="17" r="2.4" fill="currentColor" stroke="none"/>
-<circle cx="31" cy="32" r="2.4" fill="currentColor" stroke="none"/></svg></div><span>전략·지략</span></div>
-      <div class="emblem" style="color:#bf6f42"><div class="disc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M24 7c5.6 7.4 11.5 11 11.5 18.8A11.5 11.5 0 0 1 24 37.5 11.5 11.5 0 0 1 12.5 25.8c0-4.6 2.6-7.6 5.2-10.6.6 2.7 1.6 4 3.2 5 .3-4.7.9-9 3.1-13.2Z"/>
-<path d="M24 27.5c1.9 1.9 2.8 3.1 2.8 5.2a2.8 2.8 0 0 1-5.6 0c0-2.1.9-3.3 2.8-5.2Z" fill="currentColor" stroke="none"/></svg></div><span>돌파·실행</span></div>
-      <div class="emblem" style="color:#ac8794"><div class="disc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M38.5 9.5C25 11.5 15.2 19.2 13 33l-1.6 5.5 5.4-1.8c13.7-2.4 21.2-12.2 21.7-27.2Z"/>
-<path d="M34 14.5 17.5 31"/>
-<path d="M17.5 31 13 37.5"/></svg></div><span>자유·감성</span></div>
-  </div>
-  <div class="howto">정답은 없어요. 오래 고민하지 말고<br>끌리는 쪽으로 가볍게 걸어 보세요.</div>
-  <button type="button" class="btn start" onclick="beginPlay()">시작하기</button>
-  <div class="tiny">10번의 선택 · 28개의 장면 · 20가지 전생</div>
-</div>
-<div class="foot">나의 전생은? · 셋톡 프로젝트 · 복희 기획 / 코짱 작성 / 제미나이 이미지</div>`;
+  app.innerHTML = '<div class="card cover in">'+
+  '<div class="art"><img src="'+ART.cover+'" width="720" height="480" alt="나의 전생은? 표지 일러스트"></div>'+
+  '<div class="cover-top">'+
+    '<div class="kicker">PAST LIFE TEST</div>'+
+    '<h1>나의 전생은?<br><em>어떤 삶을 살았을까</em></h1>'+
+    '<p class="lead">10번의 갈림길 앞에서, 마음이 끌리는 쪽을 고르세요.<br>그 선택들이 모여 <b>전생의 당신</b>을 그려 냅니다.</p>'+
+    '<div class="emblems">'+"      <div class=\"emblem\" style=\"color:#c98a3d\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 15.5c-3.6-2.6-8.5-2.9-13-1.6v20.4c4.5-1.3 9.4-1 13 1.6 3.6-2.6 8.5-2.9 13-1.6V13.9c-4.5-1.3-9.4-1-13 1.6Z\"/>\n<path d=\"M24 15.5v20.4\"/>\n<circle cx=\"37\" cy=\"9.5\" r=\"2.1\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>철학·탐구</span></div>\n      <div class=\"emblem\" style=\"color:#a4814f\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<rect x=\"8.5\" y=\"8.5\" width=\"31\" height=\"31\" rx=\"6.5\"/>\n<path d=\"M8.5 24h31M24 8.5v31\"/>\n<circle cx=\"17\" cy=\"17\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/>\n<circle cx=\"31\" cy=\"32\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>전략·지략</span></div>\n      <div class=\"emblem\" style=\"color:#bf6f42\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 7c5.6 7.4 11.5 11 11.5 18.8A11.5 11.5 0 0 1 24 37.5 11.5 11.5 0 0 1 12.5 25.8c0-4.6 2.6-7.6 5.2-10.6.6 2.7 1.6 4 3.2 5 .3-4.7.9-9 3.1-13.2Z\"/>\n<path d=\"M24 27.5c1.9 1.9 2.8 3.1 2.8 5.2a2.8 2.8 0 0 1-5.6 0c0-2.1.9-3.3 2.8-5.2Z\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>돌파·실행</span></div>\n      <div class=\"emblem\" style=\"color:#ac8794\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M38.5 9.5C25 11.5 15.2 19.2 13 33l-1.6 5.5 5.4-1.8c13.7-2.4 21.2-12.2 21.7-27.2Z\"/>\n<path d=\"M34 14.5 17.5 31\"/>\n<path d=\"M17.5 31 13 37.5\"/></svg></div><span>자유·감성</span></div>"+'</div>'+
+    '<div class="howto">정답은 없어요. 오래 고민하지 말고<br>끌리는 쪽으로 가볍게 걸어 보세요.</div>'+
+    '<button type="button" class="btn start" onclick="beginPlay()">시작하기</button>'+
+    '<button type="button" class="btn codex" onclick="openCodex()">'+codexLabel()+'</button>'+
+    '<div class="tiny">10번의 선택 · 28개의 장면 · 20가지 전생</div>'+
+  '</div></div>'+
+  '<div class="foot">나의 전생은? · 셋톡 프로젝트 · 복희 기획 / 코짱 작성 / 제미나이 이미지</div>';
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function start(){
-  sc=1;step=0;score={};flag={};hist=[];
+  sc=1;step=0;score={};flag={};hist=[];busy=false;
   render();
 }
-
-/* 표지의 '시작하기' → 새 세션 + start 이벤트 */
 function beginPlay(){
   sessionId=newSessionId();
   track("start");
   start();
 }
-/* 결과의 '다시 전생 여행하기' → 직전 결과로 retry 이벤트 후 새 세션 */
 function retryPlay(){
   const r=pick(score,flag);
   track("retry",{result_key:keyOfResult(r)});
@@ -445,104 +539,209 @@ function retryPlay(){
   start();
 }
 
-function render(){
-  if(sc===0){
-    const r=pick(score,flag);
-    track("result",{result_key:keyOfResult(r)});
-    const axis=axisOf(r.tag);
-    const isHidden=r.tag.indexOf("히든")>=0;
-    const url=LINKS[axis]||LINKS.cur;
-    app.innerHTML=`<div class="card result">
-  <div class="top">${emblemHTML(axis)}
-    <span class="badge${isHidden?' h':''}">${isHidden?'히든 전생 발견':'전생 결과'}</span>
-  </div>
-  <div class="rname">당신은 전생에<br><strong>${r.n}</strong>였습니다</div>
-  <div class="rtag">${r.tag}</div>
-  ${illoHTML(keyOfResult(r))}
-  <div class="divider"></div>
-  <div class="sec"><b>인물 소개</b><p>${r.i}</p></div>
-  <div class="sec"><b>이번 생 강점</b><p>${r.g}</p></div>
-  <div class="sec"><b>이번 생 조심할 점</b><p>${r.x}</p></div>
+/* ── 결과 화면 ─────────────────────────────────────────────── */
+function axisBarHTML(r){
+  const axis = axisOf(r.tag);
+  let total = 0;
+  AXIS_ORDER.forEach(function(k){ total += (score[k]||0); });
+  if(total<=0) total = 1;
+  let maxv = 0;
+  AXIS_ORDER.forEach(function(k){ if((score[k]||0)>maxv) maxv = score[k]||0; });
+  const rows = AXIS_ORDER.map(function(k){
+    const v = score[k]||0;
+    const pct = Math.round(v/total*100);
+    const w = Math.max(4, Math.round(v/total*100));
+    const top = (k===axis) ? " top" : "";
+    const col = (k===axis) ? AXIS_COLOR[k] : "#d9c2a0";
+    return '<div class="ax'+top+'"><span>'+AXIS_LABEL[k]+'</span>'+
+           '<i><b style="width:'+w+'%;background:'+col+'"></b></i><em>'+pct+'%</em></div>';
+  }).join("");
+  return '<div class="axes"><div class="axes-t">이번 생의 네 가지 결 · 10번의 선택</div>'+rows+'</div>';
+}
 
-  <div class="cta-wrap">
-    <a class="btn coupang" href="${url}" target="_blank" rel="noopener noreferrer" data-axis="${axis}">🍀 내 전생 행운템 구경하기 (쿠팡)</a>
-    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </div>
-
-  <div class="btn-row">
-    <button type="button" class="btn ghost" onclick="share()">공유하기</button>
-    <button type="button" class="btn ghost" onclick="retryPlay()">다시 전생 여행하기</button>
-  </div>
-  <div class="note">선택의 조합에 따라 20개의 전생이 나옵니다.<br>다른 선택지를 고르면 다른 전생이 기다립니다.</div>
-  <p class="support-line"><a href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 개발자 응원하기 (커피 한 잔)</a></p>
-
-  ${AD_SLOT}
-</div>
-<div class="foot">나의 전생은? · 셋톡 프로젝트 · 복희 기획 / 코짱 작성 / 제미나이 이미지</div>`;
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-    window.scrollTo({top:0,behavior:"smooth"});
-    return;
-  }
-  const s=S[sc];step++;
-  app.innerHTML=`<div class="card">
-  <div class="prog">
-    <div class="row"><span>전생 여행</span><b>선택 ${step} / 10</b></div>
-    <div class="bar"><i style="width:${step*10}%"></i></div>
-  </div>
-  <div class="scene-no">SCENE ${step}</div>
-  <div class="title">${s.t}</div>
-  <div class="story">${s.x}</div>
-  ${s.c.map((c,i)=>`<button type="button" class="choice" onclick="go(${i})">${c.l}</button>`).join("")}
-</div>
-<div class="foot">나의 전생은? · 28개 장면 분기 스토리북</div>`;
+function renderResult(){
+  const r = pick(score,flag);
+  const key = keyOfResult(r);
+  const isNew = codexAdd(key);
+  track("result",{result_key:key});
+  const axis = axisOf(r.tag);
+  const isHidden = r.tag.indexOf("히든")>=0;
+  const url = LINKS[axis]||LINKS.cur;
+  const stat = codexStat();
+  app.innerHTML = '<div class="card result in">'+
+    '<div class="top">'+emblemHTML(axis)+
+      '<span class="badge'+(isHidden?' h':'')+'">'+(isHidden?'히든 전생 발견':'전생 결과')+'</span>'+
+    '</div>'+
+    '<div class="rname">당신은 전생에<br><strong>'+r.n+'</strong>였습니다</div>'+
+    '<div class="rtag">'+r.tag+'</div>'+
+    '<div class="cardart"><img src="'+resultArt(key)+'" width="720" height="1080" alt="'+r.n+' 타로카드"></div>'+
+    '<div class="sec"><b>인물 소개</b><p>'+r.i+'</p></div>'+
+    axisBarHTML(r)+
+    '<div class="sec"><b>이번 생 강점</b><p>'+r.g+'</p></div>'+
+    '<div class="sec"><b>이번 생 조심할 점</b><p>'+r.x+'</p></div>'+
+    (isNew ? '<div class="newchip">도감에 새 전생을 기록했어요</div>' : '')+
+    '<div class="cta-wrap">'+
+      '<a class="btn coupang" href="'+url+'" target="_blank" rel="noopener noreferrer" data-axis="'+axis+'">🍀 내 전생 행운템 구경하기 (쿠팡)</a>'+
+      '<p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'+
+    '</div>'+
+    '<div class="btn-row">'+
+      '<button type="button" class="btn ghost" onclick="share()">공유하기</button>'+
+      '<button type="button" class="btn ghost" onclick="retryPlay()">다시 전생 여행하기</button>'+
+    '</div>'+
+    '<button type="button" class="btn codex" onclick="openCodex()">📖 전생 도감 열기 (<b>'+stat.n+'</b>/20 · 히든 '+stat.h+'/4)</button>'+
+    '<div class="note">선택의 조합에 따라 20개의 전생이 나옵니다.<br>다른 선택지를 고르면 다른 전생이 기다립니다.</div>'+
+    '<p class="support-line"><a href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 개발자 응원하기 (커피 한 잔)</a></p>'+
+    AD_SLOT+
+  '</div>'+
+  '<div class="foot">나의 전생은? · 28개 장면 분기 스토리북</div>';
+  try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){}
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* ── 장면 ──────────────────────────────────────────────────── */
+function renderScene(){
+  const s = S[sc]; step++;
+  const choices = s.c.map(function(c,i){
+    return '<button type="button" class="choice" onclick="go('+i+')">'+c.l+'</button>';
+  }).join("");
+  app.innerHTML = '<div class="card in">'+
+    '<div class="art"><img src="'+sceneArt(sc)+'" width="720" height="480" alt=""></div>'+
+    '<div class="prog"><div class="row"><span>전생 여행</span><b>선택 '+step+' / 10</b></div>'+
+      '<div class="bar"><i style="width:'+(step*10)+'%"></i></div></div>'+
+    '<div class="scene-no">SCENE '+step+'</div>'+
+    '<div class="title">'+s.t+'</div>'+
+    '<div class="story">'+s.x+'</div>'+
+    choices+
+    '<div class="beat" id="beat" aria-live="polite" style="display:none"></div>'+
+  '</div>'+
+  '<div class="foot">나의 전생은? · 28개 장면 분기 스토리북</div>';
+  window.scrollTo({top:0,behavior:"smooth"});
+  prefetchNext();
+}
+
+function prefetchNext(){
+  const s = S[sc]; if(!s) return;
+  s.c.forEach(function(c){
+    if(!c.n) return;
+    const im = new Image();
+    im.src = sceneArt(c.n);
+  });
+}
+
+function render(){
+  if(sc===0){ renderResult(); return; }
+  renderScene();
+}
+
+/* 선택 → 한 줄 반응 + 카드 넘김 페이드(약 0.56초) 후 다음 장면 */
 function go(i){
-  const cur=S[sc];
-  track("answer",{question_id:String(sc),question_text:cur.t,choice_text:cur.c[i].l});
-  const c=S[sc].c[i];
-  for(const k in c.s)score[k]=(score[k]||0)+c.s[k];
-  if(c.f)flag[c.f]=true;
-  hist.push(sc);sc=c.n;render();
+  if(busy) return;
+  busy = true;
+  const cur = S[sc];
+  const ch = cur.c[i];
+  track("answer",{question_id:String(sc),question_text:cur.t,choice_text:ch.l});
+  for(const k in ch.s) score[k]=(score[k]||0)+ch.s[k];
+  if(ch.f) flag[ch.f]=true;
+
+  const card = app.querySelector(".card");
+  const beat = document.getElementById("beat");
+  const line = (BEATS[String(sc)]&&BEATS[String(sc)][i])||"";
+  if(card) card.classList.add("choosing");
+  if(beat){ beat.textContent=line; beat.style.display="block"; }
+
+  setTimeout(function(){
+    if(card) card.classList.add("out");
+    setTimeout(function(){
+      hist.push(sc);
+      sc = ch.n || 0;
+      busy = false;
+      render();
+    }, 320);
+  }, 240);
 }
 
+/* ── 전생 도감 ─────────────────────────────────────────────── */
+function codexItem(k){
+  const r = R[k];
+  const found = codexLoad().indexOf(k)>=0;
+  const hidden = HIDDEN.indexOf(k)>=0;
+  if(found){
+    return '<div class="cx-item"><div class="thumb"><img src="'+resultArt(k)+'" alt="'+r.n+'" loading="lazy">'+
+      (hidden?'<span class="hchip">히든</span>':'')+'</div>'+
+      '<div class="nm">'+r.n+'</div></div>';
+  }
+  return '<div class="cx-item lock"><div class="thumb"><img src="'+resultArt(k)+'" alt="" loading="lazy" aria-hidden="true">'+
+    '<span class="lockmark">🔒</span></div>'+
+    '<div class="nm">'+(hidden?'히든 전생':'???')+'</div></div>';
+}
+
+function openCodex(){
+  if(document.getElementById("cx")) return;
+  const stat = codexStat();
+  const items = Object.keys(R).map(function(k){
+    return codexItem(k);
+  }).join("");
+  const wrap = document.createElement("div");
+  wrap.className = "cx";
+  wrap.id = "cx";
+  wrap.setAttribute("role","dialog");
+  wrap.setAttribute("aria-modal","true");
+  wrap.setAttribute("aria-label","전생 도감");
+  wrap.innerHTML = '<div class="cx-panel">'+
+    '<div class="cx-head"><h2>📖 전생 도감</h2>'+
+      '<span class="cnt">'+stat.n+'/20 · 히든 '+stat.h+'/4</span>'+
+      '<button type="button" class="cx-close" aria-label="닫기" onclick="closeCodex()">×</button></div>'+
+    '<p class="cx-sub">한 번 만난 전생은 여기에 남습니다. 다른 선택지를 고르면 새 전생이 열려요.</p>'+
+    '<div class="cx-grid">'+items+'</div>'+
+    '<p class="cx-foot">모은 전생은 이 브라우저에만 저장됩니다.</p>'+
+  '</div>';
+  document.body.appendChild(wrap);
+  wrap.addEventListener("click", function(e){ if(e.target===wrap) closeCodex(); });
+  document.addEventListener("keydown", cxEsc);
+  document.body.style.overflow = "hidden";
+}
+function closeCodex(){
+  const el = document.getElementById("cx");
+  if(el) el.parentNode.removeChild(el);
+  document.removeEventListener("keydown", cxEsc);
+  document.body.style.overflow = "";
+}
+function cxEsc(e){ if(e.key==="Escape") closeCodex(); }
+
+/* ── 공유 ─────────────────────────────────────────────────── */
 function toast(msg){
-  const t=document.getElementById("toast");
-  t.textContent=msg;t.classList.add("on");
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
   clearTimeout(t._tm);
-  t._tm=setTimeout(()=>t.classList.remove("on"),2200);
+  t._tm = setTimeout(function(){ t.classList.remove("on"); }, 2200);
 }
-
 function copyURL(url){
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(()=>toast("링크를 복사했어요! 친구에게 붙여넣어 보세요."),()=>fallbackCopy(url));
-  }else{fallbackCopy(url);}
+    navigator.clipboard.writeText(url).then(function(){ toast("링크를 복사했어요! 친구에게 붙여넣어 보세요."); }, function(){ fallbackCopy(url); });
+  } else { fallbackCopy(url); }
 }
 function fallbackCopy(url){
-  const ta=document.createElement("textarea");
-  ta.value=url;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-1000px";
-  document.body.appendChild(ta);ta.select();
-  let ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  const ta = document.createElement("textarea");
+  ta.value = url; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px";
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
   document.body.removeChild(ta);
-  toast(ok?"링크를 복사했어요! 친구에게 붙여넣어 보세요.":"주소창의 링크를 복사해 주세요.");
+  toast(ok ? "링크를 복사했어요! 친구에게 붙여넣어 보세요." : "주소창의 링크를 복사해 주세요.");
 }
-
 function share(){
-  const r=pick(score,flag);
+  const r = pick(score,flag);
   track("share",{result_key:keyOfResult(r)});
-  const url=location.href.split("#")[0];
-  const title="나의 전생은? — "+r.n;
-  const text="내 전생은 "+r.n+"("+r.tag+"). 너의 전생도 궁금하지 않아?";
-  const mobile=(navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const url = location.href.split("#")[0];
+  const title = "나의 전생은? — " + r.n;
+  const text = "내 전생은 " + r.n + "(" + r.tag + "). 너의 전생도 궁금하지 않아?";
+  const mobile = (navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   if(mobile&&navigator.share){
-    navigator.share({title:title,text:text,url:url}).catch(err=>{
-      if(err&&err.name==="AbortError")return;
+    navigator.share({title:title,text:text,url:url}).catch(function(err){
+      if(err&&err.name==="AbortError") return;
       copyURL(url);
     });
-  }else{
-    copyURL(url);
-  }
+  } else { copyURL(url); }
 }
 
 cover();
