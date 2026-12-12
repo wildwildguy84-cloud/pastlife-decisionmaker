@@ -13,14 +13,14 @@
 <meta property="og:title" content="나의 전생은? | 20가지 전생 스토리 테스트">
 <meta property="og:description" content="10번의 선택으로 만나는 나의 전생 — 광장의 무명 철학자부터 말하는 곰의 단골 손님까지, 손그림 타로카드 20종과 전생 도감을 모아 보세요.">
 <meta property="og:url" content="https://pastlife.decisionmaker.kr/">
-<meta property="og:image" content="https://pastlife.decisionmaker.kr/og-cover.png">
+<meta property="og:image" content="https://pastlife.decisionmaker.kr/og-cover-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="나의 전생은? — 10번의 선택 · 20가지 전생 · 히든 전생 4종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나의 전생은? | 20가지 전생 스토리 테스트">
 <meta name="twitter:description" content="10번의 선택으로 만나는 나의 전생 — 광장의 무명 철학자부터 말하는 곰의 단골 손님까지, 손그림 타로카드 20종과 전생 도감을 모아 보세요.">
-<meta name="twitter:image" content="https://pastlife.decisionmaker.kr/og-cover.png">
+<meta name="twitter:image" content="https://pastlife.decisionmaker.kr/og-cover-v2.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdf6ec'/%3E%3Cpath d='M16 10.5c-2.4-1.7-5.6-1.9-8.6-1v13.3c3-.9 6.2-.7 8.6 1 2.4-1.7 5.6-1.9 8.6-1V9.5c-3-.9-6.2-.7-8.6 1Zm0 0v13.3' fill='none' stroke='%23c98a3d' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6250048545024645" crossorigin="anonymous"></script>
 <style>
@@ -88,21 +88,31 @@ body{
 }
 .cardart img{display:block;width:100%;height:auto}
 
-/* ── 표지 ─────────────────────────────────────────────────────── */
+/* ── 표지: 밤 타로 (딥 인디고 + 금박) ───────────────────────── */
+.card.cover{
+  background:#16122a;
+  background-image:
+    radial-gradient(120% 55% at 50% 0%,rgba(96,76,140,.32),transparent 62%),
+    radial-gradient(90% 50% at 50% 100%,rgba(58,40,92,.34),transparent 72%),
+    linear-gradient(180deg,#1e1936 0%,#171228 55%,#0f0c1a 100%);
+  border:2px solid rgba(214,178,110,.58);
+  box-shadow:0 12px 30px rgba(24,14,44,.32),inset 0 0 0 1px rgba(214,178,110,.16);
+}
 .cover{text-align:center;padding:0 22px 26px}
 .cover .cover-top{padding:26px 0 0}
-.cover .art{margin-top:0}
+.cover .art{margin:0 -22px;border-bottom:1px solid rgba(214,178,110,.42);background:#0f0c1a}
+.cover .art::after{box-shadow:inset 0 0 34px rgba(8,5,18,.55)}
 .cover .kicker{
-  display:inline-block;font-size:11px;letter-spacing:.22em;color:var(--deep);
-  font-weight:700;margin-bottom:12px;
+  display:inline-block;font-size:10.5px;letter-spacing:.3em;color:#dcb87e;
+  font-weight:700;margin-bottom:14px;
 }
 .cover h1{
-  font-size:30px;line-height:1.32;color:#7a5a34;letter-spacing:-.02em;
-  font-weight:900;text-shadow:0 1px 0 #fff;
+  font-size:30px;line-height:1.34;color:#f4e7cf;letter-spacing:-.01em;
+  font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.5);
 }
-.cover h1 em{font-style:normal;color:var(--accent)}
-.cover .lead{margin-top:12px;font-size:14px;line-height:1.85;color:#7d6949}
-.cover .lead b{color:var(--accent)}
+.cover h1 em{font-style:normal;color:#e7bd74}
+.cover .lead{margin-top:13px;font-size:14px;line-height:1.85;color:#c3b5a2}
+.cover .lead b{color:#eccb91}
 .emblems{display:flex;justify-content:center;gap:10px;margin:18px 0 4px}
 .emblem{width:60px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .emblem .disc{
@@ -112,17 +122,29 @@ body{
 }
 .emblem .disc svg{width:26px;height:26px;display:block}
 .emblem span{font-size:10px;color:#97794f;letter-spacing:-.02em;white-space:nowrap}
+.cover .emblem .disc{
+  background:radial-gradient(circle at 50% 32%,rgba(255,238,206,.14),rgba(255,238,206,.03));
+  border:1px solid rgba(214,178,110,.42);box-shadow:inset 0 1px 3px rgba(0,0,0,.35);
+}
+.cover .emblem span{color:#a4967f}
 .cover .howto{
-  margin-top:16px;font-size:12px;color:#a18a68;line-height:1.7;
-  border-top:1px dashed #eadcc4;padding-top:14px;
+  margin-top:18px;font-size:12px;color:#9e917d;line-height:1.7;
+  border-top:1px dashed rgba(214,178,110,.28);padding-top:14px;
 }
 .cover .btn.start{
-  margin-top:18px;background:linear-gradient(180deg,#d8a866,#c98a3d);color:#fff;
+  margin-top:18px;background:linear-gradient(180deg,#e6bd7c,#c99247);color:#241a08;
   font-size:16.5px;letter-spacing:.02em;border-color:#b9833a;
-  box-shadow:0 5px 0 #a97433,0 8px 16px rgba(169,116,51,.28);
+  box-shadow:0 5px 0 #8d6224,0 10px 22px rgba(178,128,58,.3);
 }
-.cover .btn.start:active{transform:translateY(3px);box-shadow:0 2px 0 #a97433}
-.cover .tiny{margin-top:12px;font-size:11px;color:#ab977a;letter-spacing:.02em}
+.cover .btn.start:active{transform:translateY(3px);box-shadow:0 2px 0 #8d6224}
+.cover .btn.codex{
+  background:rgba(255,240,214,.06);color:#d6c09a;border-color:rgba(214,178,110,.34);
+  box-shadow:none;
+}
+.cover .btn.codex:active{background:rgba(255,240,214,.12)}
+@media (hover:hover){.cover .btn.codex:hover{background:rgba(255,240,214,.1);border-color:rgba(214,178,110,.55)}}
+.cover .btn.codex b{color:#eccb91}
+.cover .tiny{margin-top:12px;font-size:11px;color:#8f8371;letter-spacing:.02em}
 
 /* ── 도감 버튼 ────────────────────────────────────────────────── */
 .btn.codex{
@@ -511,11 +533,11 @@ function cover(){
   app.innerHTML = '<div class="card cover in">'+
   '<div class="art"><img src="'+ART.cover+'" width="720" height="480" alt="나의 전생은? 표지 일러스트"></div>'+
   '<div class="cover-top">'+
-    '<div class="kicker">PAST LIFE TEST</div>'+
-    '<h1>나의 전생은?<br><em>어떤 삶을 살았을까</em></h1>'+
-    '<p class="lead">10번의 갈림길 앞에서, 마음이 끌리는 쪽을 고르세요.<br>그 선택들이 모여 <b>전생의 당신</b>을 그려 냅니다.</p>'+
-    '<div class="emblems">'+"      <div class=\"emblem\" style=\"color:#c98a3d\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 15.5c-3.6-2.6-8.5-2.9-13-1.6v20.4c4.5-1.3 9.4-1 13 1.6 3.6-2.6 8.5-2.9 13-1.6V13.9c-4.5-1.3-9.4-1-13 1.6Z\"/>\n<path d=\"M24 15.5v20.4\"/>\n<circle cx=\"37\" cy=\"9.5\" r=\"2.1\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>철학·탐구</span></div>\n      <div class=\"emblem\" style=\"color:#a4814f\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<rect x=\"8.5\" y=\"8.5\" width=\"31\" height=\"31\" rx=\"6.5\"/>\n<path d=\"M8.5 24h31M24 8.5v31\"/>\n<circle cx=\"17\" cy=\"17\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/>\n<circle cx=\"31\" cy=\"32\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>전략·지략</span></div>\n      <div class=\"emblem\" style=\"color:#bf6f42\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 7c5.6 7.4 11.5 11 11.5 18.8A11.5 11.5 0 0 1 24 37.5 11.5 11.5 0 0 1 12.5 25.8c0-4.6 2.6-7.6 5.2-10.6.6 2.7 1.6 4 3.2 5 .3-4.7.9-9 3.1-13.2Z\"/>\n<path d=\"M24 27.5c1.9 1.9 2.8 3.1 2.8 5.2a2.8 2.8 0 0 1-5.6 0c0-2.1.9-3.3 2.8-5.2Z\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>돌파·실행</span></div>\n      <div class=\"emblem\" style=\"color:#ac8794\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M38.5 9.5C25 11.5 15.2 19.2 13 33l-1.6 5.5 5.4-1.8c13.7-2.4 21.2-12.2 21.7-27.2Z\"/>\n<path d=\"M34 14.5 17.5 31\"/>\n<path d=\"M17.5 31 13 37.5\"/></svg></div><span>자유·감성</span></div>"+'</div>'+
-    '<div class="howto">정답은 없어요. 오래 고민하지 말고<br>끌리는 쪽으로 가볍게 걸어 보세요.</div>'+
+    '<div class="kicker">PAST LIFE TAROT</div>'+
+    '<h1>당신의 전생은…<br><em>어떤 삶이었을까</em></h1>'+
+    '<p class="lead">촛불 하나, 타로 카드 한 장.<br>10번의 선택 끝에 베일 뒤에 숨어 있던 <b>전생의 당신</b>이 모습을 드러냅니다.</p>'+
+    '<div class="emblems">'+"      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 15.5c-3.6-2.6-8.5-2.9-13-1.6v20.4c4.5-1.3 9.4-1 13 1.6 3.6-2.6 8.5-2.9 13-1.6V13.9c-4.5-1.3-9.4-1-13 1.6Z\"/>\n<path d=\"M24 15.5v20.4\"/>\n<circle cx=\"37\" cy=\"9.5\" r=\"2.1\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>철학·탐구</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<rect x=\"8.5\" y=\"8.5\" width=\"31\" height=\"31\" rx=\"6.5\"/>\n<path d=\"M8.5 24h31M24 8.5v31\"/>\n<circle cx=\"17\" cy=\"17\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/>\n<circle cx=\"31\" cy=\"32\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>전략·지략</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 7c5.6 7.4 11.5 11 11.5 18.8A11.5 11.5 0 0 1 24 37.5 11.5 11.5 0 0 1 12.5 25.8c0-4.6 2.6-7.6 5.2-10.6.6 2.7 1.6 4 3.2 5 .3-4.7.9-9 3.1-13.2Z\"/>\n<path d=\"M24 27.5c1.9 1.9 2.8 3.1 2.8 5.2a2.8 2.8 0 0 1-5.6 0c0-2.1.9-3.3 2.8-5.2Z\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>돌파·실행</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M38.5 9.5C25 11.5 15.2 19.2 13 33l-1.6 5.5 5.4-1.8c13.7-2.4 21.2-12.2 21.7-27.2Z\"/>\n<path d=\"M34 14.5 17.5 31\"/>\n<path d=\"M17.5 31 13 37.5\"/></svg></div><span>자유·감성</span></div>"+'</div>'+
+    '<div class="howto">정답은 없어요. 오래 고민하지 말고<br>마음이 끌리는 카드 쪽으로 가볍게 골라 주세요.</div>'+
     '<button type="button" class="btn start" onclick="beginPlay()">시작하기</button>'+
     '<button type="button" class="btn codex" onclick="openCodex()">'+codexLabel()+'</button>'+
     '<div class="tiny">10번의 선택 · 28개의 장면 · 20가지 전생</div>'+
@@ -523,7 +545,6 @@ function cover(){
   '<div class="foot">나의 전생은? · 셋톡 프로젝트 · 복희 기획 / 코짱 작성 / 제미나이 이미지</div>';
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function start(){
   sc=1;step=0;score={};flag={};hist=[];busy=false;
   render();
