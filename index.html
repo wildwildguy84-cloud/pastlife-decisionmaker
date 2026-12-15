@@ -137,22 +137,6 @@ body{
   box-shadow:0 5px 0 #8d6224,0 10px 22px rgba(178,128,58,.3);
 }
 .cover .btn.start:active{transform:translateY(3px);box-shadow:0 2px 0 #8d6224}
-.cover .pace{
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;
-  margin-top:13px;font-size:11.5px;line-height:1.5;color:#b6a68c;letter-spacing:-.01em;
-  cursor:pointer;text-align:center;
-}
-.cover .pace input{
-  -webkit-appearance:none;appearance:none;flex:0 0 auto;width:16px;height:16px;margin:0;
-  border:1.5px solid rgba(214,178,110,.58);border-radius:4px;background:rgba(255,240,214,.06);
-  position:relative;cursor:pointer;transition:background .12s,border-color .12s;
-}
-.cover .pace input:checked{border-color:#e7bd74;background:rgba(231,189,116,.16)}
-.cover .pace input:checked::after{
-  content:"";position:absolute;left:4.5px;top:2.5px;width:4px;height:7.5px;
-  border:solid #e7bd74;border-width:0 2px 2px 0;transform:rotate(45deg);
-}
-.cover .pace input:focus-visible{outline:2px solid rgba(231,189,116,.7);outline-offset:2px}
 .cover .btn.codex{
   background:rgba(255,240,214,.06);color:#d6c09a;border-color:rgba(214,178,110,.34);
   box-shadow:none;
@@ -200,13 +184,15 @@ body{
 @keyframes beatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .beat-line{display:block}
 .beat .beat-next{
-  margin-top:10px;display:inline-block;border:1.5px solid #d9bd8c;border-radius:99px;
-  background:#fffaf1;color:#7d5f38;font-family:var(--font);font-size:12.5px;font-weight:800;
-  letter-spacing:-.01em;padding:7px 15px;cursor:pointer;box-shadow:0 1px 0 rgba(196,154,108,.2);
+  margin-top:11px;display:block;width:100%;text-align:center;
+  border:1.5px solid #b9833a;border-radius:12px;
+  background:linear-gradient(180deg,#e6bd7c,#c99247);color:#241a08;
+  font-family:var(--font);font-size:14px;font-weight:800;letter-spacing:-.01em;
+  padding:11px 14px;cursor:pointer;box-shadow:0 2px 0 #8d6224;
   transition:background .12s, border-color .12s, transform .12s;
 }
-.beat .beat-next:active{background:#f7ecd8;transform:translateY(1px)}
-@media (hover:hover){.beat .beat-next:hover{background:#f9efdd;border-color:#dcc199}}
+.beat .beat-next:active{transform:translateY(2px);box-shadow:0 0 0 #8d6224}
+@media (hover:hover){.beat .beat-next:hover{background:linear-gradient(180deg,#eec98c,#d09a4f)}}
 
 /* ── 결과 ─────────────────────────────────────────────────────── */
 .result{text-align:center}
@@ -262,10 +248,11 @@ body{
 
 /* ── 다른 테스트도 해보기 (크림 타로 카드) ─────────────────────── */
 .xtest{
-  margin-top:12px;padding:20px 16px 17px;border-radius:20px;position:relative;
+  display:none;margin-top:12px;padding:20px 16px 17px;border-radius:20px;position:relative;
   background:linear-gradient(180deg,#fffdf8 0%,#f7ead4 100%);
   border:2px solid #d8bb8c;box-shadow:0 6px 16px rgba(100,70,30,.10);
 }
+body.on-result .xtest{display:block}
 .xtest::before{
   content:"";position:absolute;inset:5px;border-radius:15px;pointer-events:none;
   border:1px solid rgba(200,160,90,.30);
@@ -429,18 +416,38 @@ body{
   .ax span{flex-basis:56px;font-size:11px}
 }
 
-/* ── 소개·해석 가이드 ─────────────────────────────────────────── */
-.guide{margin:22px 0 6px;padding:20px 18px 22px;border:2px solid #e3cba6;border-radius:18px;
-  background:linear-gradient(180deg,#fffdf8 0%,#fbf3e4 100%);box-shadow:0 6px 18px rgba(100,70,30,.08)}
+/* ── 소개·해석 가이드 (v2.1.1: 표지·질문에서는 숨김, 결과 화면에서만 버튼) ── */
+.guide-box{margin:22px 0 6px;display:none;border:2px solid #e3cba6;border-radius:18px;
+  background:linear-gradient(180deg,#fffdf8 0%,#fbf3e4 100%);box-shadow:0 6px 18px rgba(100,70,30,.08);
+  overflow:hidden}
+body.on-result .guide-box{display:block}
+.guide-toggle{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+  padding:15px 16px;font-size:13.5px;font-weight:800;color:#7d5f38;letter-spacing:-.01em;line-height:1.45;
+  -webkit-tap-highlight-color:transparent;
+}
+.guide-toggle::-webkit-details-marker{display:none}
+.guide-toggle::marker{content:""}
+.guide-toggle::after{content:"▾";margin-left:auto;font-size:11px;color:#a8814a;transition:transform .2s}
+.guide-box[open] .guide-toggle::after{transform:rotate(180deg)}
+.guide-box[open] .guide-toggle{border-bottom:1px dashed #e0c9a0}
+.guide-toggle:active{background:#fbf1df}
+@media (hover:hover){.guide-toggle:hover{background:#fdf5e8}}
+.guide-toggle:focus-visible{outline:2px solid #d9bd8c;outline-offset:-3px}
+.guide{padding:16px 18px 20px}
+.guide-box[open] .guide{animation:guideIn .26s ease both}
+@keyframes guideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .guide-k{font-size:9.5px;letter-spacing:.32em;color:#a8814a;font-weight:700;margin:0 0 7px}
-.guide h2{font-size:17px;line-height:1.45;color:#4a3b2a;font-weight:900;letter-spacing:-.02em;margin:0 0 12px}
+.guide h2{font-size:16px;line-height:1.45;color:#4a3b2a;font-weight:900;letter-spacing:-.02em;margin:0 0 12px}
 .guide h3{font-size:13.5px;color:#6b5030;font-weight:900;letter-spacing:-.01em;margin:18px 0 7px}
 .guide p{font-size:12.5px;line-height:1.8;color:#5c4930;margin:0 0 10px;word-break:keep-all}
 .guide b{color:#8a5f22;font-weight:800}
 .guide .guide-fine{font-size:11.5px;color:#a48a63;line-height:1.7;border-top:1px dashed #e0c9a0;padding-top:11px;margin:14px 0 0}
 @media (max-width:360px){
-  .guide{padding:18px 14px 20px}
-  .guide h2{font-size:16px}
+  .guide-box{margin:20px 0 6px}
+  .guide-toggle{padding:14px 14px;font-size:12.5px}
+  .guide{padding:14px 14px 18px}
+  .guide h2{font-size:15px}
   .guide p{font-size:12px}
 }
 </style>
@@ -453,6 +460,8 @@ body{
 </div>
 <div id="wrap">
 <div id="app"></div>
+<details class="guide-box" id="guideBox">
+<summary class="guide-toggle">📖 이 테스트는 어떻게 만들어졌나요?</summary>
 <section class="guide" aria-labelledby="guideH">
   <p class="guide-k">ABOUT THIS TEST</p>
   <h2 id="guideH">「나의 전생은?」은 이렇게 만들어졌습니다</h2>
@@ -466,6 +475,22 @@ body{
   <p>결과 화면의 네 축 막대는 점수의 크기보다 <b>어느 쪽으로 기울었는지</b>를 보여 줍니다. 가장 긴 축이 전생의 성격이고, 두 번째 축이 그 성격이 드러나는 방식입니다. 탐구가 가장 높아도 전략이 함께 높으면 계산하는 발명가 쪽으로, 감성이 함께 높으면 손으로 만드는 장인 쪽으로 갈립니다.</p>
   <p>모은 전생은 <b>전생 도감</b>에 쌓입니다. 도감 기록은 이 브라우저에만 남고(20칸 중 몇 칸, 히든 4칸 중 몇 칸) 서버로 보내지 않습니다. 같은 선택에는 같은 결과가 나오므로, 도감을 채우려면 앞선 장면에서 다른 쪽을 골라 보세요.</p>
   <p class="guide-fine">이 테스트는 재미로 보는 이야기입니다. 전생이나 앞날을 맞히는 점술이 아니고, 점수가 높고 낮음이 좋고 나쁨을 뜻하지도 않습니다.</p>
+</section>
+</details>
+<section class="xtest" aria-label="다른 테스트도 해보기">
+  <div class="xtest-h"><span class="xtest-k">ANOTHER TEST</span><h3>다른 테스트도 해보기</h3></div>
+  <div class="xtest-list">
+    <a class="xtest-card" href="https://idealtype.decisionmaker.kr" target="_blank" rel="noopener noreferrer">
+      <span class="xtest-ico" aria-hidden="true">💘</span>
+      <span class="xtest-body"><b>나의 이상형은?</b><span>20살로 돌아간 7년 육성 시뮬레이션</span></span>
+      <span class="xtest-go">해보기 ›</span>
+    </a>
+    <a class="xtest-card" href="https://career.decisionmaker.kr" target="_blank" rel="noopener noreferrer">
+      <span class="xtest-ico" aria-hidden="true">🧭</span>
+      <span class="xtest-body"><b>나의 직업은?</b><span>성향으로 알아보는 내 천직과 AI 대체율</span></span>
+      <span class="xtest-go">해보기 ›</span>
+    </a>
+  </div>
 </section>
 <footer class="site-foot"><nav class="foot-nav" aria-label="사이트 정보"><a href="https://decisionmaker.kr/terms.html">이용약관</a><a href="https://decisionmaker.kr/privacy.html">개인정보처리방침</a><a href="https://decisionmaker.kr/apps.html">게임 목록으로</a></nav><a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 개발자 응원하기 (커피 한 잔)</a></footer>
   <div style="text-align:center;margin:8px 0 20px"><a href="https://www.mangomarket.ai.kr/service/pastlife?ref=pastlife&src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-dark.svg" alt="나의 전생은? — 10번의 선택으로 보는 전생 타로 테스트 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
@@ -615,14 +640,12 @@ const BEATS = {"1": ["뒤도 돌아보지 않고 달렸습니다. 발소리는 �
 const HIDDEN = ["chusaek", "yorisah", "amhaengeosa", "gom"];
 const ART = {"cover": "./assets/cover.webp","scene-1": "./assets/scene-01.webp","scene-11": "./assets/scene-11.webp","scene-12": "./assets/scene-12.webp","scene-13": "./assets/scene-13.webp","scene-14": "./assets/scene-14.webp","scene-15": "./assets/scene-15.webp","scene-16": "./assets/scene-16.webp","scene-17": "./assets/scene-17.webp","scene-18": "./assets/scene-18.webp","scene-19": "./assets/scene-19.webp","scene-20": "./assets/scene-20.webp","scene-21": "./assets/scene-21.webp","scene-22": "./assets/scene-22.webp","scene-23": "./assets/scene-23.webp","scene-24": "./assets/scene-24.webp","scene-25": "./assets/scene-25.webp","scene-26": "./assets/scene-26.webp","scene-27": "./assets/scene-27.webp","scene-28": "./assets/scene-28.webp","scene-29": "./assets/scene-29.webp","scene-30": "./assets/scene-30.webp","scene-31": "./assets/scene-31.webp","scene-32": "./assets/scene-32.webp","scene-33": "./assets/scene-33.webp","scene-34": "./assets/scene-34.webp","scene-35": "./assets/scene-35.webp","scene-36": "./assets/scene-36.webp","scene-37": "./assets/scene-37.webp","result-socrates": "./assets/result-socrates.webp","result-davinci": "./assets/result-davinci.webp","result-galileo": "./assets/result-galileo.webp","result-jangyeongsil": "./assets/result-jangyeongsil.webp","result-archimedes": "./assets/result-archimedes.webp","result-zhugeliang": "./assets/result-zhugeliang.webp","result-marcopolo": "./assets/result-marcopolo.webp","result-noseonyeo": "./assets/result-noseonyeo.webp","result-shinsaimdang": "./assets/result-shinsaimdang.webp","result-chusaek": "./assets/result-chusaek.webp","result-dajangjiangi": "./assets/result-dajangjiangi.webp","result-cheukho": "./assets/result-cheukho.webp","result-pasugun": "./assets/result-pasugun.webp","result-honggildong": "./assets/result-honggildong.webp","result-yorisah": "./assets/result-yorisah.webp","result-yusiwineun": "./assets/result-yusiwineun.webp","result-amhaengeosa": "./assets/result-amhaengeosa.webp","result-sagan": "./assets/result-sagan.webp","result-byeol": "./assets/result-byeol.webp","result-gom": "./assets/result-gom.webp"};
 const CODEX_KEY = "pastlife.codex.v2";
-const PACE_KEY = "pastlife.pace.v2";
-const BEAT_HOLD_MS = 2000;   /* 한 줄 반응 유지 시간 (v2.1: 0.56초 → 2.0초) */
-const BEAT_FADE_MS = 320;    /* 카드 페이드아웃 후 다음 장면 */
+const BEAT_FADE_MS = 320;    /* 카드 페이드아웃 후 다음 장면 (v2.1.1: 자동 넘김 없음) */
 const AD_SLOT = '<div class="ad-slot" aria-label="광고"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6250048545024645" data-ad-slot="2565528432" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';
 
 const app = document.getElementById("app");
 let sc=1,step=0,score={},flag={},hist=[],picks=[],pendingNext=0;
-let busy=false,advancing=false,advanceTimer=null;
+let busy=false,advancing=false;
 
 function sceneArt(id){ return ART["scene-"+id]; }
 function resultArt(k){ return ART["result-"+k]; }
@@ -667,14 +690,12 @@ function codexLabel(){
   return '📖 전생 도감 (<b>'+s.n+'</b>/20 · 히든 '+s.h+'/4)';
 }
 
-/* ── 한 줄 반응 페이스 (2.0초 / '다음 →' 대기) ────────────────── */
-function paceSlow(){
-  try{ return localStorage.getItem(PACE_KEY)==="slow"; }catch(e){ return false; }
-}
-function togglePace(on){
-  try{ localStorage.setItem(PACE_KEY, on?"slow":"auto"); }catch(e){}
-  track("pace",{mode:on?"slow":"auto"});
-  toast(on ? "'다음 →'을 누를 때까지 반응이 머물러요." : "반응을 2초 보여 주고 자동으로 넘어가요.");
+/* ── 받침 조사 (v2.1.1): 이름 끝소리에 따라 '이었습니다' / '였습니다' ── */
+function copula(name){
+  const s = String(name||"").replace(/\s+$/, "");
+  const c = s.charCodeAt(s.length-1);
+  if(c >= 0xAC00 && c <= 0xD7A3) return ((c-0xAC00) % 28) ? "이었습니다" : "였습니다";
+  return "였습니다";
 }
 
 /* ── 표지 ──────────────────────────────────────────────────── */
@@ -688,7 +709,6 @@ function cover(){
     '<div class="emblems">'+"      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 15.5c-3.6-2.6-8.5-2.9-13-1.6v20.4c4.5-1.3 9.4-1 13 1.6 3.6-2.6 8.5-2.9 13-1.6V13.9c-4.5-1.3-9.4-1-13 1.6Z\"/>\n<path d=\"M24 15.5v20.4\"/>\n<circle cx=\"37\" cy=\"9.5\" r=\"2.1\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>철학·탐구</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<rect x=\"8.5\" y=\"8.5\" width=\"31\" height=\"31\" rx=\"6.5\"/>\n<path d=\"M8.5 24h31M24 8.5v31\"/>\n<circle cx=\"17\" cy=\"17\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/>\n<circle cx=\"31\" cy=\"32\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>전략·지략</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 7c5.6 7.4 11.5 11 11.5 18.8A11.5 11.5 0 0 1 24 37.5 11.5 11.5 0 0 1 12.5 25.8c0-4.6 2.6-7.6 5.2-10.6.6 2.7 1.6 4 3.2 5 .3-4.7.9-9 3.1-13.2Z\"/>\n<path d=\"M24 27.5c1.9 1.9 2.8 3.1 2.8 5.2a2.8 2.8 0 0 1-5.6 0c0-2.1.9-3.3 2.8-5.2Z\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>돌파·실행</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M38.5 9.5C25 11.5 15.2 19.2 13 33l-1.6 5.5 5.4-1.8c13.7-2.4 21.2-12.2 21.7-27.2Z\"/>\n<path d=\"M34 14.5 17.5 31\"/>\n<path d=\"M17.5 31 13 37.5\"/></svg></div><span>자유·감성</span></div>"+'</div>'+
     '<div class="howto">정답은 없어요. 오래 고민하지 말고<br>마음이 끌리는 카드 쪽으로 가볍게 골라 주세요.</div>'+
     '<button type="button" class="btn start" onclick="beginPlay()">시작하기</button>'+
-    '<label class="pace"><input type="checkbox" id="paceChk"'+(paceSlow()?' checked':'')+' onchange="togglePace(this.checked)">한 줄 반응 천천히 보기 (자동 넘김 끄기)</label>'+
     '<button type="button" class="btn codex" onclick="openCodex()">'+codexLabel()+'</button>'+
     '<div class="tiny">10번의 선택 · 28개의 장면 · 20가지 전생</div>'+
   '</div></div>'+
@@ -697,7 +717,6 @@ function cover(){
 }
 function start(){
   sc=1;step=0;score={};flag={};hist=[];picks=[];pendingNext=0;busy=false;advancing=false;
-  if(advanceTimer){ clearTimeout(advanceTimer); advanceTimer=null; }
   render();
 }
 function beginPlay(){
@@ -808,7 +827,7 @@ function renderResult(){
     '<div class="top">'+emblemHTML(axis)+
       '<span class="badge'+(isHidden?' h':'')+'">'+(isHidden?'히든 전생 발견':'전생 결과')+'</span>'+
     '</div>'+
-    '<div class="rname">당신은 전생에<br><strong>'+r.n+'</strong>였습니다</div>'+
+    '<div class="rname">당신은 전생에<br><strong>'+r.n+'</strong>'+copula(r.n)+'</div>'+
     '<div class="rtag">'+r.tag+'</div>'+
     '<div class="cardart"><img src="'+resultArt(key)+'" width="720" height="1080" alt="'+r.n+' 타로카드"></div>'+
     '<div class="sec"><b>인물 소개</b><p>'+r.i+'</p></div>'+
@@ -830,21 +849,6 @@ function renderResult(){
     '<p class="support-line"><a href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 개발자 응원하기 (커피 한 잔)</a></p>'+
     AD_SLOT+
   '</div>'+
-  '<section class="xtest" aria-label="다른 테스트도 해보기">'+
-    '<div class="xtest-h"><span class="xtest-k">ANOTHER TEST</span><h3>다른 테스트도 해보기</h3></div>'+
-    '<div class="xtest-list">'+
-      '<a class="xtest-card" href="https://idealtype.decisionmaker.kr" target="_blank" rel="noopener noreferrer">'+
-        '<span class="xtest-ico" aria-hidden="true">💘</span>'+
-        '<span class="xtest-body"><b>나의 이상형은?</b><span>20살로 돌아간 7년 육성 시뮬레이션</span></span>'+
-        '<span class="xtest-go">해보기 ›</span>'+
-      '</a>'+
-      '<a class="xtest-card" href="https://career.decisionmaker.kr" target="_blank" rel="noopener noreferrer">'+
-        '<span class="xtest-ico" aria-hidden="true">🧭</span>'+
-        '<span class="xtest-body"><b>나의 직업은?</b><span>성향으로 알아보는 내 천직과 AI 대체율</span></span>'+
-        '<span class="xtest-go">해보기 ›</span>'+
-      '</a>'+
-    '</div>'+
-  '</section>'+
   '<div class="foot">나의 전생은? · 28개 장면 분기 스토리북</div>';
   try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){}
   window.scrollTo({top:0,behavior:"smooth"});
@@ -881,11 +885,12 @@ function prefetchNext(){
 }
 
 function render(){
+  document.body.classList.toggle("on-result", sc===0);
   if(sc===0){ renderResult(); return; }
   renderScene();
 }
 
-/* 선택 → 한 줄 반응 2.0초 유지(끄면 '다음 →' 대기) + 페이드 후 다음 장면 */
+/* 선택 → 한 줄 반응 + '다음 →' 버튼 (v2.1.1: 자동 넘김 없음, 누를 때만 다음 장면) */
 function go(i){
   if(busy) return;
   busy = true;
@@ -903,15 +908,13 @@ function go(i){
   if(card) card.classList.add("choosing");
   if(beat){
     beat.innerHTML = '<span class="beat-line">— '+line+'</span>'+
-      '<button type="button" class="beat-next" onclick="beatNext()">다음 →</button>';
+      '<button type="button" class="beat-next" onclick="beatNext()">'+(pendingNext ? "다음 →" : "결과 보기 →")+'</button>';
     beat.style.display = "block";
   }
-  if(!paceSlow()){ advanceTimer = setTimeout(advanceStep, BEAT_HOLD_MS); }
 }
 function advanceStep(){
   if(!busy || advancing) return;
   advancing = true;
-  if(advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
   const card = app.querySelector(".card");
   if(card) card.classList.add("out");
   setTimeout(function(){
