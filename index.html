@@ -137,6 +137,22 @@ body{
   box-shadow:0 5px 0 #8d6224,0 10px 22px rgba(178,128,58,.3);
 }
 .cover .btn.start:active{transform:translateY(3px);box-shadow:0 2px 0 #8d6224}
+.cover .pace{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;
+  margin-top:13px;font-size:11.5px;line-height:1.5;color:#b6a68c;letter-spacing:-.01em;
+  cursor:pointer;text-align:center;
+}
+.cover .pace input{
+  -webkit-appearance:none;appearance:none;flex:0 0 auto;width:16px;height:16px;margin:0;
+  border:1.5px solid rgba(214,178,110,.58);border-radius:4px;background:rgba(255,240,214,.06);
+  position:relative;cursor:pointer;transition:background .12s,border-color .12s;
+}
+.cover .pace input:checked{border-color:#e7bd74;background:rgba(231,189,116,.16)}
+.cover .pace input:checked::after{
+  content:"";position:absolute;left:4.5px;top:2.5px;width:4px;height:7.5px;
+  border:solid #e7bd74;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.cover .pace input:focus-visible{outline:2px solid rgba(231,189,116,.7);outline-offset:2px}
 .cover .btn.codex{
   background:rgba(255,240,214,.06);color:#d6c09a;border-color:rgba(214,178,110,.34);
   box-shadow:none;
@@ -182,6 +198,15 @@ body{
 }
 
 @keyframes beatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.beat-line{display:block}
+.beat .beat-next{
+  margin-top:10px;display:inline-block;border:1.5px solid #d9bd8c;border-radius:99px;
+  background:#fffaf1;color:#7d5f38;font-family:var(--font);font-size:12.5px;font-weight:800;
+  letter-spacing:-.01em;padding:7px 15px;cursor:pointer;box-shadow:0 1px 0 rgba(196,154,108,.2);
+  transition:background .12s, border-color .12s, transform .12s;
+}
+.beat .beat-next:active{background:#f7ecd8;transform:translateY(1px)}
+@media (hover:hover){.beat .beat-next:hover{background:#f9efdd;border-color:#dcc199}}
 
 /* ── 결과 ─────────────────────────────────────────────────────── */
 .result{text-align:center}
@@ -303,6 +328,40 @@ body{
   display:inline-block;font-size:12.5px;font-weight:700;color:#8a6a3c;text-decoration:none;
   border-bottom:1.5px dashed #dcc199;padding-bottom:2px;
 }
+
+/* ── 이 전생으로 이어진 선택(v2.1) ──────────────────────────── */
+.picks{margin-top:14px;text-align:left;background:#fffaf1;border:1.5px solid #eadcc4;border-radius:14px;padding:13px 14px 4px}
+.picks .picks-t{font-size:11.5px;font-weight:800;color:#8a6a3c;letter-spacing:.03em}
+.picks .picks-sub{font-size:11px;color:#a48a63;line-height:1.65;margin:4px 0 6px}
+.pk{display:flex;gap:9px;padding:9px 0;border-top:1px dashed #efe0c8}
+.pk:first-of-type{border-top:0}
+.pk-no{
+  flex:0 0 22px;height:22px;border-radius:50%;background:#f3e5cf;color:#8a6a3c;
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+.pk-b{flex:1 1 auto;min-width:0}
+.pk-t{font-size:10.5px;color:#a48a63;letter-spacing:-.01em;line-height:1.4}
+.pk-l{font-size:13.5px;font-weight:700;color:#5b4630;line-height:1.5;margin-top:2px}
+.pk-w{font-size:10.5px;font-weight:700;color:#9b8563;margin-top:3px}
+.pk-flag{
+  display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;color:#6b4a93;
+  background:#f2ecfa;border:1px solid #ded1f0;border-radius:99px;padding:2px 9px;
+}
+.allpicks{margin-top:12px;text-align:left}
+.allpicks summary{
+  cursor:pointer;font-size:12px;font-weight:800;color:#8a6a3c;letter-spacing:.02em;
+  list-style:none;padding:10px 0 2px;border-top:1px dashed #e7d7bb;
+}
+.allpicks summary::-webkit-details-marker{display:none}
+.allpicks summary::after{content:" ▾";color:#b89778;font-size:10px}
+.allpicks[open] summary::after{content:" ▴"}
+.allpicks ol{list-style:none;margin:8px 0 0;padding:0}
+.allpicks li{display:flex;gap:8px;padding:6px 0;border-top:1px dashed #f0e4cf;font-size:12.5px;line-height:1.55;color:#584631}
+.allpicks li:first-child{border-top:0}
+.allpicks li .n{flex:0 0 15px;color:#b89778;font-weight:800;font-size:11px}
+.allpicks li .b{flex:1 1 auto;min-width:0}
+.allpicks li .b b{color:#7d5f38}
+.allpicks li .b em{font-style:normal;font-size:10.5px;color:#a48a63;white-space:nowrap}
 
 /* ── 전생 도감 ───────────────────────────────────────────────── */
 .cx{
@@ -556,11 +615,14 @@ const BEATS = {"1": ["뒤도 돌아보지 않고 달렸습니다. 발소리는 �
 const HIDDEN = ["chusaek", "yorisah", "amhaengeosa", "gom"];
 const ART = {"cover": "./assets/cover.webp","scene-1": "./assets/scene-01.webp","scene-11": "./assets/scene-11.webp","scene-12": "./assets/scene-12.webp","scene-13": "./assets/scene-13.webp","scene-14": "./assets/scene-14.webp","scene-15": "./assets/scene-15.webp","scene-16": "./assets/scene-16.webp","scene-17": "./assets/scene-17.webp","scene-18": "./assets/scene-18.webp","scene-19": "./assets/scene-19.webp","scene-20": "./assets/scene-20.webp","scene-21": "./assets/scene-21.webp","scene-22": "./assets/scene-22.webp","scene-23": "./assets/scene-23.webp","scene-24": "./assets/scene-24.webp","scene-25": "./assets/scene-25.webp","scene-26": "./assets/scene-26.webp","scene-27": "./assets/scene-27.webp","scene-28": "./assets/scene-28.webp","scene-29": "./assets/scene-29.webp","scene-30": "./assets/scene-30.webp","scene-31": "./assets/scene-31.webp","scene-32": "./assets/scene-32.webp","scene-33": "./assets/scene-33.webp","scene-34": "./assets/scene-34.webp","scene-35": "./assets/scene-35.webp","scene-36": "./assets/scene-36.webp","scene-37": "./assets/scene-37.webp","result-socrates": "./assets/result-socrates.webp","result-davinci": "./assets/result-davinci.webp","result-galileo": "./assets/result-galileo.webp","result-jangyeongsil": "./assets/result-jangyeongsil.webp","result-archimedes": "./assets/result-archimedes.webp","result-zhugeliang": "./assets/result-zhugeliang.webp","result-marcopolo": "./assets/result-marcopolo.webp","result-noseonyeo": "./assets/result-noseonyeo.webp","result-shinsaimdang": "./assets/result-shinsaimdang.webp","result-chusaek": "./assets/result-chusaek.webp","result-dajangjiangi": "./assets/result-dajangjiangi.webp","result-cheukho": "./assets/result-cheukho.webp","result-pasugun": "./assets/result-pasugun.webp","result-honggildong": "./assets/result-honggildong.webp","result-yorisah": "./assets/result-yorisah.webp","result-yusiwineun": "./assets/result-yusiwineun.webp","result-amhaengeosa": "./assets/result-amhaengeosa.webp","result-sagan": "./assets/result-sagan.webp","result-byeol": "./assets/result-byeol.webp","result-gom": "./assets/result-gom.webp"};
 const CODEX_KEY = "pastlife.codex.v2";
+const PACE_KEY = "pastlife.pace.v2";
+const BEAT_HOLD_MS = 2000;   /* 한 줄 반응 유지 시간 (v2.1: 0.56초 → 2.0초) */
+const BEAT_FADE_MS = 320;    /* 카드 페이드아웃 후 다음 장면 */
 const AD_SLOT = '<div class="ad-slot" aria-label="광고"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6250048545024645" data-ad-slot="2565528432" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';
 
 const app = document.getElementById("app");
-let sc=1,step=0,score={},flag={},hist=[];
-let busy=false;
+let sc=1,step=0,score={},flag={},hist=[],picks=[],pendingNext=0;
+let busy=false,advancing=false,advanceTimer=null;
 
 function sceneArt(id){ return ART["scene-"+id]; }
 function resultArt(k){ return ART["result-"+k]; }
@@ -605,6 +667,16 @@ function codexLabel(){
   return '📖 전생 도감 (<b>'+s.n+'</b>/20 · 히든 '+s.h+'/4)';
 }
 
+/* ── 한 줄 반응 페이스 (2.0초 / '다음 →' 대기) ────────────────── */
+function paceSlow(){
+  try{ return localStorage.getItem(PACE_KEY)==="slow"; }catch(e){ return false; }
+}
+function togglePace(on){
+  try{ localStorage.setItem(PACE_KEY, on?"slow":"auto"); }catch(e){}
+  track("pace",{mode:on?"slow":"auto"});
+  toast(on ? "'다음 →'을 누를 때까지 반응이 머물러요." : "반응을 2초 보여 주고 자동으로 넘어가요.");
+}
+
 /* ── 표지 ──────────────────────────────────────────────────── */
 function cover(){
   app.innerHTML = '<div class="card cover in">'+
@@ -616,6 +688,7 @@ function cover(){
     '<div class="emblems">'+"      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 15.5c-3.6-2.6-8.5-2.9-13-1.6v20.4c4.5-1.3 9.4-1 13 1.6 3.6-2.6 8.5-2.9 13-1.6V13.9c-4.5-1.3-9.4-1-13 1.6Z\"/>\n<path d=\"M24 15.5v20.4\"/>\n<circle cx=\"37\" cy=\"9.5\" r=\"2.1\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>철학·탐구</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<rect x=\"8.5\" y=\"8.5\" width=\"31\" height=\"31\" rx=\"6.5\"/>\n<path d=\"M8.5 24h31M24 8.5v31\"/>\n<circle cx=\"17\" cy=\"17\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/>\n<circle cx=\"31\" cy=\"32\" r=\"2.4\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>전략·지략</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M24 7c5.6 7.4 11.5 11 11.5 18.8A11.5 11.5 0 0 1 24 37.5 11.5 11.5 0 0 1 12.5 25.8c0-4.6 2.6-7.6 5.2-10.6.6 2.7 1.6 4 3.2 5 .3-4.7.9-9 3.1-13.2Z\"/>\n<path d=\"M24 27.5c1.9 1.9 2.8 3.1 2.8 5.2a2.8 2.8 0 0 1-5.6 0c0-2.1.9-3.3 2.8-5.2Z\" fill=\"currentColor\" stroke=\"none\"/></svg></div><span>돌파·실행</span></div>\n      <div class=\"emblem\" style=\"color:#e2bf88\"><div class=\"disc\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n<path d=\"M38.5 9.5C25 11.5 15.2 19.2 13 33l-1.6 5.5 5.4-1.8c13.7-2.4 21.2-12.2 21.7-27.2Z\"/>\n<path d=\"M34 14.5 17.5 31\"/>\n<path d=\"M17.5 31 13 37.5\"/></svg></div><span>자유·감성</span></div>"+'</div>'+
     '<div class="howto">정답은 없어요. 오래 고민하지 말고<br>마음이 끌리는 카드 쪽으로 가볍게 골라 주세요.</div>'+
     '<button type="button" class="btn start" onclick="beginPlay()">시작하기</button>'+
+    '<label class="pace"><input type="checkbox" id="paceChk"'+(paceSlow()?' checked':'')+' onchange="togglePace(this.checked)">한 줄 반응 천천히 보기 (자동 넘김 끄기)</label>'+
     '<button type="button" class="btn codex" onclick="openCodex()">'+codexLabel()+'</button>'+
     '<div class="tiny">10번의 선택 · 28개의 장면 · 20가지 전생</div>'+
   '</div></div>'+
@@ -623,7 +696,8 @@ function cover(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function start(){
-  sc=1;step=0;score={};flag={};hist=[];busy=false;
+  sc=1;step=0;score={};flag={};hist=[];picks=[];pendingNext=0;busy=false;advancing=false;
+  if(advanceTimer){ clearTimeout(advanceTimer); advanceTimer=null; }
   render();
 }
 function beginPlay(){
@@ -658,6 +732,69 @@ function axisBarHTML(r){
   return '<div class="axes"><div class="axes-t">이번 생의 네 가지 결 · 10번의 선택</div>'+rows+'</div>';
 }
 
+/* ── 이 전생으로 이어진 선택 (v2.1) ─────────────────────────────── */
+const RESULT_FLAGS = {chusaek:["night"],yorisah:["gold"],amhaengeosa:["justice"],gom:["honey","night"]};
+const AXIS_SHORT = {cur:"탐구",strat:"전략",act:"돌파",emp:"공감"};
+function weightText(s){
+  const parts = [];
+  AXIS_ORDER.forEach(function(k){ if(s&&s[k]) parts.push(AXIS_SHORT[k]+" +"+s[k]); });
+  return parts.join(" · ");
+}
+function weightTotal(p){
+  let t = 0; const s = p.s||{};
+  for(const k in s) t += s[k];
+  return t;
+}
+/* 히든 전생이면 조건 플래그를 연 선택을 먼저, 나머지는 결과 축 기여도 순으로 최대 3개 */
+function attributionPicks(r){
+  const key = keyOfResult(r);
+  const flags = RESULT_FLAGS[key]||[];
+  const axis = axisOf(r.tag);
+  const out = [], used = {};
+  flags.forEach(function(f){
+    picks.forEach(function(p){
+      if(p.f===f && !used[p.step]){ out.push({p:p,flag:true}); used[p.step]=true; }
+    });
+  });
+  picks.filter(function(p){ return !used[p.step]; })
+    .sort(function(a,b){
+      const ca = (a.s&&a.s[axis])||0, cb = (b.s&&b.s[axis])||0;
+      if(ca!==cb) return cb-ca;
+      const ta = weightTotal(a), tb = weightTotal(b);
+      if(ta!==tb) return tb-ta;
+      return b.step-a.step;
+    })
+    .forEach(function(p){
+      if(out.length<3){ out.push({p:p,flag:false}); used[p.step]=true; }
+    });
+  return out.slice(0,3);
+}
+function attributionHTML(r){
+  if(!picks.length) return "";
+  const top = attributionPicks(r);
+  let flagged = false;
+  top.forEach(function(o){ if(o.flag) flagged = true; });
+  const rows = top.map(function(o){
+    const p = o.p;
+    const w = weightText(p.s);
+    return '<div class="pk"><span class="pk-no">'+p.step+'</span><div class="pk-b">'+
+      '<div class="pk-t">'+p.t+'</div>'+
+      '<div class="pk-l">'+p.l+'</div>'+
+      (w?'<div class="pk-w">'+w+'</div>':'')+
+      (o.flag?'<span class="pk-flag">히든 전생의 조건을 연 선택</span>':'')+
+    '</div></div>';
+  }).join("");
+  const all = picks.map(function(p){
+    const w = weightText(p.s);
+    return '<li><span class="n">'+p.step+'</span><span class="b"><b>'+p.t+'</b> · '+p.l+
+      (w?' <em>'+w+'</em>':'')+'</span></li>';
+  }).join("");
+  return '<div class="picks"><div class="picks-t">이 전생으로 이어진 선택</div>'+
+    '<p class="picks-sub">'+(flagged?'히든 전생의 조건을 연 선택부터 짚었어요.':'이번 여행에서 결을 가장 크게 바꾼 순간들이에요.')+'</p>'+
+    rows+'</div>'+
+    '<details class="allpicks"><summary>10번의 선택 전체 보기</summary><ol>'+all+'</ol></details>';
+}
+
 function renderResult(){
   const r = pick(score,flag);
   const key = keyOfResult(r);
@@ -676,6 +813,7 @@ function renderResult(){
     '<div class="cardart"><img src="'+resultArt(key)+'" width="720" height="1080" alt="'+r.n+' 타로카드"></div>'+
     '<div class="sec"><b>인물 소개</b><p>'+r.i+'</p></div>'+
     axisBarHTML(r)+
+    attributionHTML(r)+
     '<div class="sec"><b>이번 생 강점</b><p>'+r.g+'</p></div>'+
     '<div class="sec"><b>이번 생 조심할 점</b><p>'+r.x+'</p></div>'+
     (isNew ? '<div class="newchip">도감에 새 전생을 기록했어요</div>' : '')+
@@ -747,7 +885,7 @@ function render(){
   renderScene();
 }
 
-/* 선택 → 한 줄 반응 + 카드 넘김 페이드(약 0.56초) 후 다음 장면 */
+/* 선택 → 한 줄 반응 2.0초 유지(끄면 '다음 →' 대기) + 페이드 후 다음 장면 */
 function go(i){
   if(busy) return;
   busy = true;
@@ -756,22 +894,37 @@ function go(i){
   track("answer",{question_id:String(sc),question_text:cur.t,choice_text:ch.l});
   for(const k in ch.s) score[k]=(score[k]||0)+ch.s[k];
   if(ch.f) flag[ch.f]=true;
+  picks.push({step:step, t:cur.t, l:String(ch.l).replace(/^[a-c]\.\s*/,""), s:Object.assign({},ch.s), f:ch.f||null});
+  pendingNext = ch.n || 0;
 
   const card = app.querySelector(".card");
   const beat = document.getElementById("beat");
   const line = (BEATS[String(sc)]&&BEATS[String(sc)][i])||"";
   if(card) card.classList.add("choosing");
-  if(beat){ beat.textContent="\u2014 "+line; beat.style.display="block"; }
-
+  if(beat){
+    beat.innerHTML = '<span class="beat-line">— '+line+'</span>'+
+      '<button type="button" class="beat-next" onclick="beatNext()">다음 →</button>';
+    beat.style.display = "block";
+  }
+  if(!paceSlow()){ advanceTimer = setTimeout(advanceStep, BEAT_HOLD_MS); }
+}
+function advanceStep(){
+  if(!busy || advancing) return;
+  advancing = true;
+  if(advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
+  const card = app.querySelector(".card");
+  if(card) card.classList.add("out");
   setTimeout(function(){
-    if(card) card.classList.add("out");
-    setTimeout(function(){
-      hist.push(sc);
-      sc = ch.n || 0;
-      busy = false;
-      render();
-    }, 320);
-  }, 240);
+    hist.push(sc);
+    sc = pendingNext || 0;
+    busy = false; advancing = false;
+    render();
+  }, BEAT_FADE_MS);
+}
+function beatNext(){
+  if(!busy || advancing) return;
+  track("beat_next",{question_id:String(sc)});
+  advanceStep();
 }
 
 /* ── 전생 도감 ─────────────────────────────────────────────── */
