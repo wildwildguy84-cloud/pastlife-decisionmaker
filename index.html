@@ -932,7 +932,7 @@ function go(i){
   const line = (BEATS[String(sc)]&&BEATS[String(sc)][i])||"";
   if(card) card.classList.add("choosing");
   if(beat){
-    beat.innerHTML = '<div class="beat-card"><span class="beat-line">— '+line+'</span>'+
+    beat.innerHTML = '<div class="beat-card"><span class="beat-line">'+line+'</span>'+
       '<button type="button" class="beat-next" onclick="beatNext()">'+(pendingNext ? "다음 →" : "결과 보기 →")+'</button></div>';
     beat.classList.remove("closing");
     beat.style.display = "flex";
