@@ -175,24 +175,46 @@ body{
 .choice:active{transform:translateY(1px)}
 @media (hover:hover){.choice:hover{background:#f8e9d1;border-color:#dcc199;transform:translateY(-1px)}}
 .card.choosing .choice{opacity:.36;pointer-events:none;filter:blur(.6px)}
+/* ── 한 줄 반응: 화면 중앙 팝업 모달 (v2.1.2 — 스크롤 없이 한눈에) ── */
 .beat{
-  margin-top:12px;font-size:14px;line-height:1.8;color:#6b5030;
-  background:#fdf3e2;border:1.5px dashed #e0c9a0;border-radius:12px;
-  padding:12px 14px;animation:beatIn .28s ease both;
+  position:fixed;inset:0;z-index:130;
+  display:flex;align-items:center;justify-content:center;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
+  background:rgba(32,22,12,.58);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  animation:beatBackIn .18s ease both;
 }
-
-@keyframes beatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.beat-line{display:block}
+.beat.closing{animation:beatBackOut .18s ease both;pointer-events:none}
+@keyframes beatBackIn{from{opacity:0}to{opacity:1}}
+@keyframes beatBackOut{from{opacity:1}to{opacity:0}}
+.beat .beat-card{
+  width:100%;max-width:340px;text-align:center;
+  padding:22px 20px 20px;border-radius:18px;
+  background:linear-gradient(180deg,#fffdf6,#fbeed7);
+  border:2px solid #d5ac60;
+  box-shadow:0 16px 44px rgba(36,22,8,.46),0 0 0 4px rgba(213,172,96,.14);
+  animation:beatCardIn .26s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes beatCardIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+/* 팝업이 떠 있는 동안 뒤 화면 고정 — 선택지 오터치·실수 닫힘 차단 */
+body.beat-open{overflow:hidden}
+.beat-line{
+  display:block;font-size:15.5px;line-height:1.78;color:#544022;
+  font-weight:700;letter-spacing:-.01em;word-break:keep-all;
+}
 .beat .beat-next{
-  margin-top:11px;display:block;width:100%;text-align:center;
-  border:1.5px solid #b9833a;border-radius:12px;
-  background:linear-gradient(180deg,#e6bd7c,#c99247);color:#241a08;
-  font-family:var(--font);font-size:14px;font-weight:800;letter-spacing:-.01em;
-  padding:11px 14px;cursor:pointer;box-shadow:0 2px 0 #8d6224;
+  margin-top:16px;display:block;width:100%;text-align:center;
+  border:1.5px solid #b9833a;border-radius:13px;
+  background:linear-gradient(180deg,#e9c184,#c99247);color:#241a08;
+  font-family:var(--font);font-size:16px;font-weight:800;letter-spacing:-.01em;
+  padding:14px 14px;min-height:50px;cursor:pointer;box-shadow:0 3px 0 #8d6224;
   transition:background .12s, border-color .12s, transform .12s;
 }
-.beat .beat-next:active{transform:translateY(2px);box-shadow:0 0 0 #8d6224}
-@media (hover:hover){.beat .beat-next:hover{background:linear-gradient(180deg,#eec98c,#d09a4f)}}
+.beat .beat-next:active{transform:translateY(2px);box-shadow:0 1px 0 #8d6224}
+@media (hover:hover){.beat .beat-next:hover{background:linear-gradient(180deg,#efcb91,#d09a4f)}}
+@media (prefers-reduced-motion:reduce){
+  .beat,.beat .beat-card{animation-duration:.01ms}
+}
 
 /* ── 결과 ─────────────────────────────────────────────────────── */
 .result{text-align:center}
@@ -495,6 +517,8 @@ body.on-result .guide-box{display:block}
 <footer class="site-foot"><nav class="foot-nav" aria-label="사이트 정보"><a href="https://decisionmaker.kr/terms.html">이용약관</a><a href="https://decisionmaker.kr/privacy.html">개인정보처리방침</a><a href="https://decisionmaker.kr/apps.html">게임 목록으로</a></nav><a class="support" href="https://buymeacoffee.com/beingwell" target="_blank" rel="noopener noreferrer">☕ 개발자 응원하기 (커피 한 잔)</a></footer>
   <div style="text-align:center;margin:8px 0 20px"><a href="https://www.mangomarket.ai.kr/service/pastlife?ref=pastlife&src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-dark.svg" alt="나의 전생은? — 10번의 선택으로 보는 전생 타로 테스트 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
 </div>
+<!-- 한 줄 반응 팝업 (v2.1.2: 선택 직후 화면 중앙에 뜨는 모달) -->
+<div class="beat" id="beat" role="dialog" aria-modal="true" aria-label="선택에 대한 한 줄 반응" aria-live="polite" style="display:none"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -868,9 +892,9 @@ function renderScene(){
     '<div class="title">'+s.t+'</div>'+
     '<div class="story">'+s.x+'</div>'+
     choices+
-    '<div class="beat" id="beat" aria-live="polite" style="display:none"></div>'+
   '</div>'+
   '<div class="foot">나의 전생은? · 28개 장면 분기 스토리북</div>';
+  hideBeat();
   window.scrollTo({top:0,behavior:"smooth"});
   prefetchNext();
 }
@@ -885,12 +909,13 @@ function prefetchNext(){
 }
 
 function render(){
+  hideBeat();
   document.body.classList.toggle("on-result", sc===0);
   if(sc===0){ renderResult(); return; }
   renderScene();
 }
 
-/* 선택 → 한 줄 반응 + '다음 →' 버튼 (v2.1.1: 자동 넘김 없음, 누를 때만 다음 장면) */
+/* 선택 → 한 줄 반응 팝업 + '다음 →' 버튼 (v2.1.2: 인라인 → 화면 중앙 모달, 누를 때만 다음 장면) */
 function go(i){
   if(busy) return;
   busy = true;
@@ -907,10 +932,21 @@ function go(i){
   const line = (BEATS[String(sc)]&&BEATS[String(sc)][i])||"";
   if(card) card.classList.add("choosing");
   if(beat){
-    beat.innerHTML = '<span class="beat-line">— '+line+'</span>'+
-      '<button type="button" class="beat-next" onclick="beatNext()">'+(pendingNext ? "다음 →" : "결과 보기 →")+'</button>';
-    beat.style.display = "block";
+    beat.innerHTML = '<div class="beat-card"><span class="beat-line">— '+line+'</span>'+
+      '<button type="button" class="beat-next" onclick="beatNext()">'+(pendingNext ? "다음 →" : "결과 보기 →")+'</button></div>';
+    beat.classList.remove("closing");
+    beat.style.display = "flex";
+    document.body.classList.add("beat-open");
   }
+}
+function hideBeat(){
+  const beat = document.getElementById("beat");
+  if(beat){
+    beat.classList.remove("closing");
+    beat.innerHTML = "";
+    beat.style.display = "none";
+  }
+  document.body.classList.remove("beat-open");
 }
 function advanceStep(){
   if(!busy || advancing) return;
@@ -927,6 +963,8 @@ function advanceStep(){
 function beatNext(){
   if(!busy || advancing) return;
   track("beat_next",{question_id:String(sc)});
+  const beat = document.getElementById("beat");
+  if(beat) beat.classList.add("closing");
   advanceStep();
 }
 
